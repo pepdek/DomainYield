@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DomainDelver board",
+  "type": "object",
+  "required": [
+    "meta",
+    "rows"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "name",
+        "generated",
+        "kind",
+        "disclaimer"
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rank",
+          "domain",
+          "type",
+          "score",
+          "verdict",
+          "skip",
+          "epc_cpc",
+          "breakeven",
+          "cost5",
+          "cpc",
+          "low",
+          "mid",
+          "high",
+          "why",
+          "assumed"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "domain": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "lead",
+              "b2b",
+              "ecom"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "verdict": {
+            "type": "string"
+          },
+          "skip": {
+            "type": "boolean"
+          },
+          "epc_cpc": {
+            "type": "number"
+          },
+          "breakeven": {
+            "type": "number"
+          },
+          "cost5": {
+            "type": "number"
+          },
+          "cpc": {
+            "type": "number"
+          },
+          "low": {
+            "type": "number"
+          },
+          "mid": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          },
+          "why": {
+            "type": "string"
+          },
+          "assumed": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

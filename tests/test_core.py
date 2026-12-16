@@ -84,3 +84,24 @@ def test_board_ranks_and_hides_skips(tmp_path):
     top = [r["score"] for r in rows[:first_skip]]
     assert top == sorted(top, reverse=True)
     assert "</script><script" not in page
+
+
+def test_site_outputs(tmp_path):
+    import json, subprocess, sys, pathlib, jsonschema
+    root = pathlib.Path(__file__).parent.parent
+    subprocess.run([sys.executable, "build_site.py"], cwd=root, check=True, capture_output=True)
+    site = root / "site"
+    board = json.loads((site / "data/board.json").read_text())
+    schema = json.loads((site / "data/board.schema.json").read_text())
+    jsonschema.validate(board, schema)
+    assert len(board["rows"]) == 10 and board["meta"]["kind"] == "sample"
+    cards = json.loads((site / "data/cards.json").read_text())["cards"]
+    assert all(c["provenance"]["assumptions"] is not None for c in cards)
+    llms = (site / "llms.txt").read_text()
+    assert llms.startswith("# DomainDelver") and "\n> " in llms and "/data/board.json" in llms
+    agents = (site / "for-agents.html").read_text()
+    assert "not live yet" in agents and "/llms.txt" in agents
+    idx = (site / "index.html").read_text()
+    assert "mailto:" not in idx and "@" not in idx.replace("@media", "")
+    assert "id=buy-board" in idx and (site / "config.js").exists()
+    assert (site / "robots.txt").exists() and (site / "sitemap.xml").exists()

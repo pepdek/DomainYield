@@ -1,0 +1,1356 @@
+{
+  "meta": {
+    "name": "DomainDelver",
+    "generated": "2026-12-15",
+    "model_version": "0.1.0-priors",
+    "kind": "sample",
+    "disclaimer": "Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card's provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.",
+    "units": {
+      "mid": "USD per month net of ad spend (modeled)",
+      "breakeven": "USD per conversion needed for target ROI",
+      "cost5": "USD of ad spend modeled to reach 5 clients",
+      "score": "0-5 composite; higher is better"
+    },
+    "source_note": "Inputs are global volume, CPC and COMP from an ExpiredDomains.net list scan on 2026-12-15."
+  },
+  "cards": [
+    {
+      "domain": "WrappingAuto.com",
+      "verdict": "test: only with a pre-sold buyer",
+      "type": "lead",
+      "composite_score_0_to_5": 3.4,
+      "gates": [
+        {
+          "gate": "test_budget",
+          "status": "pass",
+          "detail": "CPC $1.50 vs max $3.00 ($300 budget / 100 clicks)"
+        },
+        {
+          "gate": "trademark",
+          "status": "pass",
+          "detail": "No brand term matched (heuristic only; not a legal clearance)."
+        },
+        {
+          "gate": "restricted_category",
+          "status": "pass",
+          "detail": "No restricted-category term matched."
+        },
+        {
+          "gate": "us_market_fit",
+          "status": "pass",
+          "detail": "No foreign-market term matched."
+        },
+        {
+          "gate": "tld_length",
+          "status": "pass",
+          "detail": ".com, 12 chars"
+        },
+        {
+          "gate": "name_quality",
+          "status": "pass",
+          "detail": "No known typo pattern."
+        }
+      ],
+      "subscores": {
+        "headroom": 4,
+        "speed": 2,
+        "auction": 2,
+        "intent": 4,
+        "offer": 2,
+        "build": 5,
+        "resale": 5
+      },
+      "economics": {
+        "cpc": 1.5,
+        "epc": 3.6,
+        "epc_to_cpc": 2.4,
+        "assumed_payout_per_conversion": 45.0,
+        "assumed_cvr": 0.08,
+        "breakeven_payout_per_conversion": 23.44,
+        "breakeven_cvr_at_assumed_payout": 0.0417,
+        "target_roi": 0.25,
+        "clicks_to_5_clients": 417,
+        "cost_to_5_clients": 625
+      },
+      "yield": {
+        "monthly_ad_budget": 1000.0,
+        "us_volume_estimate": 80400,
+        "paid_click_capacity": 4824,
+        "best_use": "lead_rent",
+        "scenarios": {
+          "lead_rent": {
+            "low": -242.0,
+            "mid": 1390.0,
+            "high": 4284.12,
+            "unit": "USD/month net of ad spend",
+            "confidence": "model (assumed inputs)",
+            "basis": "$1000/mo budget at $1.50 CPC; 8.0% click->lead; $45.00 per lead; click capacity ~4824/mo from ~80400 US searches",
+            "capped_by_volume": false,
+            "modeled_clicks_mid": 667,
+            "modeled_spend_mid": 1000.0
+          },
+          "park": {
+            "low": 3.82,
+            "mid": 13.47,
+            "high": 27.94,
+            "unit": "USD/month",
+            "confidence": "model (assumed inputs)",
+            "basis": "0.1%-0.6% of US searches land on a parked page at ~$0.060/visit"
+          },
+          "site_flip_projected": {
+            "low": 0,
+            "mid": 34750.0,
+            "high": 149944.12,
+            "unit": "USD one-time, projected",
+            "confidence": "low: only realizable after about 3 months of proven profit",
+            "basis": "15-35x monthly net profit of the lead_rent scenario"
+          },
+          "domain_only_flip": {
+            "low": null,
+            "mid": null,
+            "high": null,
+            "unit": "USD one-time",
+            "confidence": "uncalibrated",
+            "basis": "Needs sold-price comps (e.g. NameBio) to estimate; the CPC x volume x COMP shortcut is not a price."
+          }
+        },
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "kill_rule": "Kill if 0 conversions after 40 clicks.",
+        "scale_rule": "Scale when EPC >= $1.88 (1.25x CPC) over at least 100 clicks."
+      },
+      "inputs": {
+        "cpc": 1.5,
+        "volume_global": 201000,
+        "comp": 88,
+        "age_year": 2009,
+        "backlinks": 0,
+        "status": "unknown",
+        "notes": ""
+      },
+      "provenance": {
+        "model_version": "0.1.0-priors",
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "calibrated": false,
+        "calibration_n": 0,
+        "data_sources": [
+          "user-supplied keyword-tool fields (global volume, CPC, COMP)"
+        ],
+        "disclaimer": "Estimates come from a model with listed assumptions, not measured outcomes. Replace assumptions with real offers and log outcomes to calibrate."
+      }
+    },
+    {
+      "domain": "TravelingTrailer.com",
+      "verdict": "test: strong candidate",
+      "type": "lead",
+      "composite_score_0_to_5": 3.75,
+      "gates": [
+        {
+          "gate": "test_budget",
+          "status": "pass",
+          "detail": "CPC $0.67 vs max $3.00 ($300 budget / 100 clicks)"
+        },
+        {
+          "gate": "trademark",
+          "status": "pass",
+          "detail": "No brand term matched (heuristic only; not a legal clearance)."
+        },
+        {
+          "gate": "restricted_category",
+          "status": "pass",
+          "detail": "No restricted-category term matched."
+        },
+        {
+          "gate": "us_market_fit",
+          "status": "pass",
+          "detail": "No foreign-market term matched."
+        },
+        {
+          "gate": "tld_length",
+          "status": "pass",
+          "detail": ".com, 16 chars"
+        },
+        {
+          "gate": "name_quality",
+          "status": "pass",
+          "detail": "No known typo pattern."
+        }
+      ],
+      "subscores": {
+        "headroom": 5,
+        "speed": 4,
+        "auction": 1,
+        "intent": 4,
+        "offer": 1,
+        "build": 5,
+        "resale": 4
+      },
+      "economics": {
+        "cpc": 0.67,
+        "epc": 3.6,
+        "epc_to_cpc": 5.37,
+        "assumed_payout_per_conversion": 45.0,
+        "assumed_cvr": 0.08,
+        "breakeven_payout_per_conversion": 10.47,
+        "breakeven_cvr_at_assumed_payout": 0.0186,
+        "target_roi": 0.25,
+        "clicks_to_5_clients": 417,
+        "cost_to_5_clients": 279
+      },
+      "yield": {
+        "monthly_ad_budget": 1000.0,
+        "us_volume_estimate": 44000,
+        "paid_click_capacity": 2640,
+        "best_use": "lead_rent",
+        "scenarios": {
+          "lead_rent": {
+            "low": 709.4,
+            "mid": 4363.13,
+            "high": 10842.5,
+            "unit": "USD/month net of ad spend",
+            "confidence": "model (assumed inputs)",
+            "basis": "$1000/mo budget at $0.67 CPC; 8.0% click->lead; $45.00 per lead; click capacity ~2640/mo from ~44000 US searches",
+            "capped_by_volume": false,
+            "modeled_clicks_mid": 1493,
+            "modeled_spend_mid": 1000.0
+          },
+          "park": {
+            "low": 0.18,
+            "mid": 2.54,
+            "high": 6.08,
+            "unit": "USD/month",
+            "confidence": "model (assumed inputs)",
+            "basis": "0.1%-0.6% of US searches land on a parked page at ~$0.027/visit"
+          },
+          "site_flip_projected": {
+            "low": 10641.04,
+            "mid": 109078.36,
+            "high": 379487.58,
+            "unit": "USD one-time, projected",
+            "confidence": "low: only realizable after about 3 months of proven profit",
+            "basis": "15-35x monthly net profit of the lead_rent scenario"
+          },
+          "domain_only_flip": {
+            "low": null,
+            "mid": null,
+            "high": null,
+            "unit": "USD one-time",
+            "confidence": "uncalibrated",
+            "basis": "Needs sold-price comps (e.g. NameBio) to estimate; the CPC x volume x COMP shortcut is not a price."
+          }
+        },
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "kill_rule": "Kill if 0 conversions after 40 clicks.",
+        "scale_rule": "Scale when EPC >= $0.84 (1.25x CPC) over at least 100 clicks."
+      },
+      "inputs": {
+        "cpc": 0.67,
+        "volume_global": 110000,
+        "comp": 100,
+        "age_year": 2016,
+        "backlinks": 0,
+        "status": "unknown",
+        "notes": ""
+      },
+      "provenance": {
+        "model_version": "0.1.0-priors",
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "calibrated": false,
+        "calibration_n": 0,
+        "data_sources": [
+          "user-supplied keyword-tool fields (global volume, CPC, COMP)"
+        ],
+        "disclaimer": "Estimates come from a model with listed assumptions, not measured outcomes. Replace assumptions with real offers and log outcomes to calibrate."
+      }
+    },
+    {
+      "domain": "FlatTireRepairs.com",
+      "verdict": "watch: weak at current inputs",
+      "type": "lead",
+      "composite_score_0_to_5": 2.15,
+      "gates": [
+        {
+          "gate": "test_budget",
+          "status": "flag",
+          "detail": "CPC $3.28 vs max $3.00 ($300 budget / 100 clicks)"
+        },
+        {
+          "gate": "trademark",
+          "status": "pass",
+          "detail": "No brand term matched (heuristic only; not a legal clearance)."
+        },
+        {
+          "gate": "restricted_category",
+          "status": "pass",
+          "detail": "No restricted-category term matched."
+        },
+        {
+          "gate": "us_market_fit",
+          "status": "pass",
+          "detail": "No foreign-market term matched."
+        },
+        {
+          "gate": "tld_length",
+          "status": "pass",
+          "detail": ".com, 15 chars"
+        },
+        {
+          "gate": "name_quality",
+          "status": "pass",
+          "detail": "No known typo pattern."
+        }
+      ],
+      "subscores": {
+        "headroom": 1,
+        "speed": 1,
+        "auction": 4,
+        "intent": 4,
+        "offer": 3,
+        "build": 5,
+        "resale": 2
+      },
+      "economics": {
+        "cpc": 3.28,
+        "epc": 3.6,
+        "epc_to_cpc": 1.1,
+        "assumed_payout_per_conversion": 45.0,
+        "assumed_cvr": 0.08,
+        "breakeven_payout_per_conversion": 51.25,
+        "breakeven_cvr_at_assumed_payout": 0.0911,
+        "target_roi": 0.25,
+        "clicks_to_5_clients": 417,
+        "cost_to_5_clients": 1367
+      },
+      "yield": {
+        "monthly_ad_budget": 1000.0,
+        "us_volume_estimate": 4840,
+        "paid_click_capacity": 290,
+        "best_use": "lead_rent",
+        "scenarios": {
+          "lead_rent": {
+            "low": -658.78,
+            "mid": 82.93,
+            "high": 1140.56,
+            "unit": "USD/month net of ad spend",
+            "confidence": "model (assumed inputs)",
+            "basis": "$1000/mo budget at $3.28 CPC; 8.0% click->lead; $45.00 per lead; click capacity ~290/mo from ~4840 US searches",
+            "capped_by_volume": true,
+            "modeled_clicks_mid": 290,
+            "modeled_spend_mid": 952.51
+          },
+          "park": {
+            "low": -0.36,
+            "mid": 0.91,
+            "high": 2.81,
+            "unit": "USD/month",
+            "confidence": "model (assumed inputs)",
+            "basis": "0.1%-0.6% of US searches land on a parked page at ~$0.131/visit"
+          },
+          "site_flip_projected": {
+            "low": 0,
+            "mid": 2073.2,
+            "high": 39919.77,
+            "unit": "USD one-time, projected",
+            "confidence": "low: only realizable after about 3 months of proven profit",
+            "basis": "15-35x monthly net profit of the lead_rent scenario"
+          },
+          "domain_only_flip": {
+            "low": null,
+            "mid": null,
+            "high": null,
+            "unit": "USD one-time",
+            "confidence": "uncalibrated",
+            "basis": "Needs sold-price comps (e.g. NameBio) to estimate; the CPC x volume x COMP shortcut is not a price."
+          }
+        },
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "kill_rule": "Kill if 0 conversions after 40 clicks.",
+        "scale_rule": "Scale when EPC >= $4.10 (1.25x CPC) over at least 100 clicks."
+      },
+      "inputs": {
+        "cpc": 3.28,
+        "volume_global": 12100,
+        "comp": 65,
+        "age_year": 2011,
+        "backlinks": 0,
+        "status": "unknown",
+        "notes": ""
+      },
+      "provenance": {
+        "model_version": "0.1.0-priors",
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "calibrated": false,
+        "calibration_n": 0,
+        "data_sources": [
+          "user-supplied keyword-tool fields (global volume, CPC, COMP)"
+        ],
+        "disclaimer": "Estimates come from a model with listed assumptions, not measured outcomes. Replace assumptions with real offers and log outcomes to calibrate."
+      }
+    },
+    {
+      "domain": "GazeboAndPergola.com",
+      "verdict": "skip: no use is profitable at these inputs",
+      "type": "ecom",
+      "composite_score_0_to_5": 1.25,
+      "gates": [
+        {
+          "gate": "test_budget",
+          "status": "pass",
+          "detail": "CPC $2.08 vs max $3.00 ($300 budget / 100 clicks)"
+        },
+        {
+          "gate": "trademark",
+          "status": "pass",
+          "detail": "No brand term matched (heuristic only; not a legal clearance)."
+        },
+        {
+          "gate": "restricted_category",
+          "status": "pass",
+          "detail": "No restricted-category term matched."
+        },
+        {
+          "gate": "us_market_fit",
+          "status": "pass",
+          "detail": "No foreign-market term matched."
+        },
+        {
+          "gate": "tld_length",
+          "status": "pass",
+          "detail": ".com, 16 chars"
+        },
+        {
+          "gate": "name_quality",
+          "status": "pass",
+          "detail": "No known typo pattern."
+        }
+      ],
+      "subscores": {
+        "headroom": 0,
+        "speed": 1,
+        "auction": 1,
+        "intent": 3,
+        "offer": 2,
+        "build": 3,
+        "resale": 2
+      },
+      "economics": {
+        "cpc": 2.08,
+        "epc": 0.192,
+        "epc_to_cpc": 0.09,
+        "assumed_payout_per_conversion": 24.0,
+        "assumed_cvr": 0.008,
+        "breakeven_payout_per_conversion": 325.0,
+        "breakeven_cvr_at_assumed_payout": 0.1083,
+        "target_roi": 0.25,
+        "clicks_to_5_clients": 625,
+        "cost_to_5_clients": 1300
+      },
+      "yield": {
+        "monthly_ad_budget": 1000.0,
+        "us_volume_estimate": 3960,
+        "paid_click_capacity": 238,
+        "best_use": "do_not_buy_at_these_inputs",
+        "scenarios": {
+          "affiliate": {
+            "low": -609.51,
+            "mid": -458.59,
+            "high": -344.54,
+            "unit": "USD/month net of ad spend",
+            "confidence": "model (assumed inputs)",
+            "basis": "$1000/mo budget at $2.08 CPC; 0.8% click->sale; $24.00 per sale; click capacity ~238/mo from ~3960 US searches",
+            "capped_by_volume": true,
+            "modeled_clicks_mid": 238,
+            "modeled_spend_mid": 494.21
+          },
+          "park": {
+            "low": -0.67,
+            "mid": -0.01,
+            "high": 0.98,
+            "unit": "USD/month",
+            "confidence": "model (assumed inputs)",
+            "basis": "0.1%-0.6% of US searches land on a parked page at ~$0.083/visit"
+          },
+          "site_flip_projected": {
+            "low": 0,
+            "mid": 0,
+            "high": 0,
+            "unit": "USD one-time, projected",
+            "confidence": "low: only realizable after about 3 months of proven profit",
+            "basis": "15-35x monthly net profit of the affiliate scenario"
+          },
+          "domain_only_flip": {
+            "low": null,
+            "mid": null,
+            "high": null,
+            "unit": "USD one-time",
+            "confidence": "uncalibrated",
+            "basis": "Needs sold-price comps (e.g. NameBio) to estimate; the CPC x volume x COMP shortcut is not a price."
+          }
+        },
+        "assumptions": [
+          "cvr",
+          "aov",
+          "commission",
+          "us_share"
+        ],
+        "kill_rule": "Kill if 0 conversions after 375 clicks.",
+        "scale_rule": "Scale when EPC >= $2.60 (1.25x CPC) over at least 100 clicks."
+      },
+      "inputs": {
+        "cpc": 2.08,
+        "volume_global": 9900,
+        "comp": 100,
+        "age_year": 2011,
+        "backlinks": 0,
+        "status": "unknown",
+        "notes": ""
+      },
+      "provenance": {
+        "model_version": "0.1.0-priors",
+        "assumptions": [
+          "cvr",
+          "aov",
+          "commission",
+          "us_share"
+        ],
+        "calibrated": false,
+        "calibration_n": 0,
+        "data_sources": [
+          "user-supplied keyword-tool fields (global volume, CPC, COMP)"
+        ],
+        "disclaimer": "Estimates come from a model with listed assumptions, not measured outcomes. Replace assumptions with real offers and log outcomes to calibrate."
+      }
+    },
+    {
+      "domain": "LeaseAutomobiles.com",
+      "verdict": "watch: weak at current inputs",
+      "type": "lead",
+      "composite_score_0_to_5": 2.75,
+      "gates": [
+        {
+          "gate": "test_budget",
+          "status": "pass",
+          "detail": "CPC $2.66 vs max $3.00 ($300 budget / 100 clicks)"
+        },
+        {
+          "gate": "trademark",
+          "status": "pass",
+          "detail": "No brand term matched (heuristic only; not a legal clearance)."
+        },
+        {
+          "gate": "restricted_category",
+          "status": "pass",
+          "detail": "No restricted-category term matched."
+        },
+        {
+          "gate": "us_market_fit",
+          "status": "pass",
+          "detail": "No foreign-market term matched."
+        },
+        {
+          "gate": "tld_length",
+          "status": "pass",
+          "detail": ".com, 16 chars"
+        },
+        {
+          "gate": "name_quality",
+          "status": "pass",
+          "detail": "No known typo pattern."
+        }
+      ],
+      "subscores": {
+        "headroom": 2,
+        "speed": 2,
+        "auction": 3,
+        "intent": 4,
+        "offer": 2,
+        "build": 5,
+        "resale": 4
+      },
+      "economics": {
+        "cpc": 2.66,
+        "epc": 3.6,
+        "epc_to_cpc": 1.35,
+        "assumed_payout_per_conversion": 45.0,
+        "assumed_cvr": 0.08,
+        "breakeven_payout_per_conversion": 41.56,
+        "breakeven_cvr_at_assumed_payout": 0.0739,
+        "target_roi": 0.25,
+        "clicks_to_5_clients": 417,
+        "cost_to_5_clients": 1108
+      },
+      "yield": {
+        "monthly_ad_budget": 1000.0,
+        "us_volume_estimate": 66000,
+        "paid_click_capacity": 3960,
+        "best_use": "lead_rent",
+        "scenarios": {
+          "lead_rent": {
+            "low": -576.92,
+            "mid": 343.38,
+            "high": 1975.4,
+            "unit": "USD/month net of ad spend",
+            "confidence": "model (assumed inputs)",
+            "basis": "$1000/mo budget at $2.66 CPC; 8.0% click->lead; $45.00 per lead; click capacity ~3960/mo from ~66000 US searches",
+            "capped_by_volume": false,
+            "modeled_clicks_mid": 376,
+            "modeled_spend_mid": 1000.0
+          },
+          "park": {
+            "low": 6.02,
+            "mid": 20.07,
+            "high": 41.13,
+            "unit": "USD/month",
+            "confidence": "model (assumed inputs)",
+            "basis": "0.1%-0.6% of US searches land on a parked page at ~$0.106/visit"
+          },
+          "site_flip_projected": {
+            "low": 0,
+            "mid": 8584.59,
+            "high": 69139.16,
+            "unit": "USD one-time, projected",
+            "confidence": "low: only realizable after about 3 months of proven profit",
+            "basis": "15-35x monthly net profit of the lead_rent scenario"
+          },
+          "domain_only_flip": {
+            "low": null,
+            "mid": null,
+            "high": null,
+            "unit": "USD one-time",
+            "confidence": "uncalibrated",
+            "basis": "Needs sold-price comps (e.g. NameBio) to estimate; the CPC x volume x COMP shortcut is not a price."
+          }
+        },
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "kill_rule": "Kill if 0 conversions after 40 clicks.",
+        "scale_rule": "Scale when EPC >= $3.33 (1.25x CPC) over at least 100 clicks."
+      },
+      "inputs": {
+        "cpc": 2.66,
+        "volume_global": 165000,
+        "comp": 73,
+        "age_year": 2002,
+        "backlinks": 0,
+        "status": "unknown",
+        "notes": ""
+      },
+      "provenance": {
+        "model_version": "0.1.0-priors",
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "calibrated": false,
+        "calibration_n": 0,
+        "data_sources": [
+          "user-supplied keyword-tool fields (global volume, CPC, COMP)"
+        ],
+        "disclaimer": "Estimates come from a model with listed assumptions, not measured outcomes. Replace assumptions with real offers and log outcomes to calibrate."
+      }
+    },
+    {
+      "domain": "WoodFireSauna.com",
+      "verdict": "skip: no use is profitable at these inputs",
+      "type": "ecom",
+      "composite_score_0_to_5": 1.75,
+      "gates": [
+        {
+          "gate": "test_budget",
+          "status": "pass",
+          "detail": "CPC $1.36 vs max $3.00 ($300 budget / 100 clicks)"
+        },
+        {
+          "gate": "trademark",
+          "status": "pass",
+          "detail": "No brand term matched (heuristic only; not a legal clearance)."
+        },
+        {
+          "gate": "restricted_category",
+          "status": "pass",
+          "detail": "No restricted-category term matched."
+        },
+        {
+          "gate": "us_market_fit",
+          "status": "pass",
+          "detail": "No foreign-market term matched."
+        },
+        {
+          "gate": "tld_length",
+          "status": "pass",
+          "detail": ".com, 13 chars"
+        },
+        {
+          "gate": "name_quality",
+          "status": "pass",
+          "detail": "No known typo pattern."
+        }
+      ],
+      "subscores": {
+        "headroom": 0,
+        "speed": 2,
+        "auction": 1,
+        "intent": 3,
+        "offer": 2,
+        "build": 3,
+        "resale": 4
+      },
+      "economics": {
+        "cpc": 1.36,
+        "epc": 0.192,
+        "epc_to_cpc": 0.14,
+        "assumed_payout_per_conversion": 24.0,
+        "assumed_cvr": 0.008,
+        "breakeven_payout_per_conversion": 212.5,
+        "breakeven_cvr_at_assumed_payout": 0.0708,
+        "target_roi": 0.25,
+        "clicks_to_5_clients": 625,
+        "cost_to_5_clients": 850
+      },
+      "yield": {
+        "monthly_ad_budget": 1000.0,
+        "us_volume_estimate": 2640,
+        "paid_click_capacity": 158,
+        "best_use": "do_not_buy_at_these_inputs",
+        "scenarios": {
+          "affiliate": {
+            "low": -267.11,
+            "mid": -195.01,
+            "high": -136.09,
+            "unit": "USD/month net of ad spend",
+            "confidence": "model (assumed inputs)",
+            "basis": "$1000/mo budget at $1.36 CPC; 0.8% click->sale; $24.00 per sale; click capacity ~158/mo from ~2640 US searches",
+            "capped_by_volume": true,
+            "modeled_clicks_mid": 158,
+            "modeled_spend_mid": 215.42
+          },
+          "park": {
+            "low": -0.86,
+            "mid": -0.57,
+            "high": -0.14,
+            "unit": "USD/month",
+            "confidence": "model (assumed inputs)",
+            "basis": "0.1%-0.6% of US searches land on a parked page at ~$0.054/visit"
+          },
+          "site_flip_projected": {
+            "low": 0,
+            "mid": 0,
+            "high": 0,
+            "unit": "USD one-time, projected",
+            "confidence": "low: only realizable after about 3 months of proven profit",
+            "basis": "15-35x monthly net profit of the affiliate scenario"
+          },
+          "domain_only_flip": {
+            "low": null,
+            "mid": null,
+            "high": null,
+            "unit": "USD one-time",
+            "confidence": "uncalibrated",
+            "basis": "Needs sold-price comps (e.g. NameBio) to estimate; the CPC x volume x COMP shortcut is not a price."
+          }
+        },
+        "assumptions": [
+          "cvr",
+          "aov",
+          "commission",
+          "us_share"
+        ],
+        "kill_rule": "Kill if 0 conversions after 375 clicks.",
+        "scale_rule": "Scale when EPC >= $1.70 (1.25x CPC) over at least 100 clicks."
+      },
+      "inputs": {
+        "cpc": 1.36,
+        "volume_global": 6600,
+        "comp": 100,
+        "age_year": 2011,
+        "backlinks": 14400,
+        "status": "unknown",
+        "notes": ""
+      },
+      "provenance": {
+        "model_version": "0.1.0-priors",
+        "assumptions": [
+          "cvr",
+          "aov",
+          "commission",
+          "us_share"
+        ],
+        "calibrated": false,
+        "calibration_n": 0,
+        "data_sources": [
+          "user-supplied keyword-tool fields (global volume, CPC, COMP)"
+        ],
+        "disclaimer": "Estimates come from a model with listed assumptions, not measured outcomes. Replace assumptions with real offers and log outcomes to calibrate."
+      }
+    },
+    {
+      "domain": "TreadmillForHome.com",
+      "verdict": "watch: weak at current inputs",
+      "type": "ecom",
+      "composite_score_0_to_5": 2.0,
+      "gates": [
+        {
+          "gate": "test_budget",
+          "status": "pass",
+          "detail": "CPC $0.40 vs max $3.00 ($300 budget / 100 clicks)"
+        },
+        {
+          "gate": "trademark",
+          "status": "pass",
+          "detail": "No brand term matched (heuristic only; not a legal clearance)."
+        },
+        {
+          "gate": "restricted_category",
+          "status": "pass",
+          "detail": "No restricted-category term matched."
+        },
+        {
+          "gate": "us_market_fit",
+          "status": "pass",
+          "detail": "No foreign-market term matched."
+        },
+        {
+          "gate": "tld_length",
+          "status": "pass",
+          "detail": ".com, 16 chars"
+        },
+        {
+          "gate": "name_quality",
+          "status": "pass",
+          "detail": "No known typo pattern."
+        }
+      ],
+      "subscores": {
+        "headroom": 0,
+        "speed": 4,
+        "auction": 1,
+        "intent": 3,
+        "offer": 2,
+        "build": 3,
+        "resale": 3
+      },
+      "economics": {
+        "cpc": 0.4,
+        "epc": 0.192,
+        "epc_to_cpc": 0.48,
+        "assumed_payout_per_conversion": 24.0,
+        "assumed_cvr": 0.008,
+        "breakeven_payout_per_conversion": 62.5,
+        "breakeven_cvr_at_assumed_payout": 0.0208,
+        "target_roi": 0.25,
+        "clicks_to_5_clients": 625,
+        "cost_to_5_clients": 250
+      },
+      "yield": {
+        "monthly_ad_budget": 1000.0,
+        "us_volume_estimate": 33000,
+        "paid_click_capacity": 1980,
+        "best_use": "park",
+        "scenarios": {
+          "affiliate": {
+            "low": -847.94,
+            "mid": -421.84,
+            "high": 29.6,
+            "unit": "USD/month net of ad spend",
+            "confidence": "model (assumed inputs)",
+            "basis": "$1000/mo budget at $0.40 CPC; 0.8% click->sale; $24.00 per sale; click capacity ~1980/mo from ~33000 US searches",
+            "capped_by_volume": true,
+            "modeled_clicks_mid": 1980,
+            "modeled_spend_mid": 792.0
+          },
+          "park": {
+            "low": -0.47,
+            "mid": 0.58,
+            "high": 2.17,
+            "unit": "USD/month",
+            "confidence": "model (assumed inputs)",
+            "basis": "0.1%-0.6% of US searches land on a parked page at ~$0.016/visit"
+          },
+          "site_flip_projected": {
+            "low": 0,
+            "mid": 0,
+            "high": 1036.0,
+            "unit": "USD one-time, projected",
+            "confidence": "low: only realizable after about 3 months of proven profit",
+            "basis": "15-35x monthly net profit of the affiliate scenario"
+          },
+          "domain_only_flip": {
+            "low": null,
+            "mid": null,
+            "high": null,
+            "unit": "USD one-time",
+            "confidence": "uncalibrated",
+            "basis": "Needs sold-price comps (e.g. NameBio) to estimate; the CPC x volume x COMP shortcut is not a price."
+          }
+        },
+        "assumptions": [
+          "cvr",
+          "aov",
+          "commission"
+        ],
+        "kill_rule": "Kill if 0 conversions after 375 clicks.",
+        "scale_rule": "Scale when EPC >= $0.50 (1.25x CPC) over at least 100 clicks."
+      },
+      "inputs": {
+        "cpc": 0.4,
+        "volume_global": 110000,
+        "comp": 100,
+        "age_year": 2011,
+        "backlinks": 0,
+        "status": "unknown",
+        "notes": ""
+      },
+      "provenance": {
+        "model_version": "0.1.0-priors",
+        "assumptions": [
+          "cvr",
+          "aov",
+          "commission"
+        ],
+        "calibrated": false,
+        "calibration_n": 0,
+        "data_sources": [
+          "user-supplied keyword-tool fields (global volume, CPC, COMP)"
+        ],
+        "disclaimer": "Estimates come from a model with listed assumptions, not measured outcomes. Replace assumptions with real offers and log outcomes to calibrate."
+      }
+    },
+    {
+      "domain": "BikeRecumbent.com",
+      "verdict": "watch: weak at current inputs",
+      "type": "ecom",
+      "composite_score_0_to_5": 2.1,
+      "gates": [
+        {
+          "gate": "test_budget",
+          "status": "pass",
+          "detail": "CPC $0.74 vs max $3.00 ($300 budget / 100 clicks)"
+        },
+        {
+          "gate": "trademark",
+          "status": "pass",
+          "detail": "No brand term matched (heuristic only; not a legal clearance)."
+        },
+        {
+          "gate": "restricted_category",
+          "status": "pass",
+          "detail": "No restricted-category term matched."
+        },
+        {
+          "gate": "us_market_fit",
+          "status": "pass",
+          "detail": "No foreign-market term matched."
+        },
+        {
+          "gate": "tld_length",
+          "status": "pass",
+          "detail": ".com, 13 chars"
+        },
+        {
+          "gate": "name_quality",
+          "status": "pass",
+          "detail": "No known typo pattern."
+        }
+      ],
+      "subscores": {
+        "headroom": 0,
+        "speed": 3,
+        "auction": 1,
+        "intent": 3,
+        "offer": 2,
+        "build": 3,
+        "resale": 5
+      },
+      "economics": {
+        "cpc": 0.74,
+        "epc": 0.192,
+        "epc_to_cpc": 0.26,
+        "assumed_payout_per_conversion": 24.0,
+        "assumed_cvr": 0.008,
+        "breakeven_payout_per_conversion": 115.62,
+        "breakeven_cvr_at_assumed_payout": 0.0385,
+        "target_roi": 0.25,
+        "clicks_to_5_clients": 625,
+        "cost_to_5_clients": 462
+      },
+      "yield": {
+        "monthly_ad_budget": 1000.0,
+        "us_volume_estimate": 44000,
+        "paid_click_capacity": 2640,
+        "best_use": "park",
+        "scenarios": {
+          "affiliate": {
+            "low": -926.97,
+            "mid": -750.54,
+            "high": -437.66,
+            "unit": "USD/month net of ad spend",
+            "confidence": "model (assumed inputs)",
+            "basis": "$1000/mo budget at $0.74 CPC; 0.8% click->sale; $24.00 per sale; click capacity ~2640/mo from ~44000 US searches",
+            "capped_by_volume": false,
+            "modeled_clicks_mid": 1351,
+            "modeled_spend_mid": 1000.0
+          },
+          "park": {
+            "low": 0.3,
+            "mid": 2.91,
+            "high": 6.81,
+            "unit": "USD/month",
+            "confidence": "model (assumed inputs)",
+            "basis": "0.1%-0.6% of US searches land on a parked page at ~$0.030/visit"
+          },
+          "site_flip_projected": {
+            "low": 0,
+            "mid": 0,
+            "high": 0,
+            "unit": "USD one-time, projected",
+            "confidence": "low: only realizable after about 3 months of proven profit",
+            "basis": "15-35x monthly net profit of the affiliate scenario"
+          },
+          "domain_only_flip": {
+            "low": null,
+            "mid": null,
+            "high": null,
+            "unit": "USD one-time",
+            "confidence": "uncalibrated",
+            "basis": "Needs sold-price comps (e.g. NameBio) to estimate; the CPC x volume x COMP shortcut is not a price."
+          }
+        },
+        "assumptions": [
+          "cvr",
+          "aov",
+          "commission",
+          "us_share"
+        ],
+        "kill_rule": "Kill if 0 conversions after 375 clicks.",
+        "scale_rule": "Scale when EPC >= $0.93 (1.25x CPC) over at least 100 clicks."
+      },
+      "inputs": {
+        "cpc": 0.74,
+        "volume_global": 110000,
+        "comp": 100,
+        "age_year": 2011,
+        "backlinks": 0,
+        "status": "unknown",
+        "notes": ""
+      },
+      "provenance": {
+        "model_version": "0.1.0-priors",
+        "assumptions": [
+          "cvr",
+          "aov",
+          "commission",
+          "us_share"
+        ],
+        "calibrated": false,
+        "calibration_n": 0,
+        "data_sources": [
+          "user-supplied keyword-tool fields (global volume, CPC, COMP)"
+        ],
+        "disclaimer": "Estimates come from a model with listed assumptions, not measured outcomes. Replace assumptions with real offers and log outcomes to calibrate."
+      }
+    },
+    {
+      "domain": "FoamPolyurethane.com",
+      "verdict": "test: only with a pre-sold buyer",
+      "type": "b2b",
+      "composite_score_0_to_5": 3.3,
+      "gates": [
+        {
+          "gate": "test_budget",
+          "status": "pass",
+          "detail": "CPC $0.95 vs max $3.00 ($300 budget / 100 clicks)"
+        },
+        {
+          "gate": "trademark",
+          "status": "pass",
+          "detail": "No brand term matched (heuristic only; not a legal clearance)."
+        },
+        {
+          "gate": "restricted_category",
+          "status": "pass",
+          "detail": "No restricted-category term matched."
+        },
+        {
+          "gate": "us_market_fit",
+          "status": "pass",
+          "detail": "No foreign-market term matched."
+        },
+        {
+          "gate": "tld_length",
+          "status": "pass",
+          "detail": ".com, 16 chars"
+        },
+        {
+          "gate": "name_quality",
+          "status": "pass",
+          "detail": "No known typo pattern."
+        }
+      ],
+      "subscores": {
+        "headroom": 4,
+        "speed": 3,
+        "auction": 3,
+        "intent": 3,
+        "offer": 1,
+        "build": 4,
+        "resale": 4
+      },
+      "economics": {
+        "cpc": 0.95,
+        "epc": 2.75,
+        "epc_to_cpc": 2.89,
+        "assumed_payout_per_conversion": 55.0,
+        "assumed_cvr": 0.05,
+        "breakeven_payout_per_conversion": 23.75,
+        "breakeven_cvr_at_assumed_payout": 0.0216,
+        "target_roi": 0.25,
+        "clicks_to_5_clients": 500,
+        "cost_to_5_clients": 475
+      },
+      "yield": {
+        "monthly_ad_budget": 1000.0,
+        "us_volume_estimate": 36200,
+        "paid_click_capacity": 2172,
+        "best_use": "lead_rent",
+        "scenarios": {
+          "lead_rent": {
+            "low": -83.68,
+            "mid": 1884.74,
+            "high": 5375.45,
+            "unit": "USD/month net of ad spend",
+            "confidence": "model (assumed inputs)",
+            "basis": "$1000/mo budget at $0.95 CPC; 5.0% click->lead; $55.00 per lead; click capacity ~2172/mo from ~36200 US searches",
+            "capped_by_volume": false,
+            "modeled_clicks_mid": 1053,
+            "modeled_spend_mid": 1000.0
+          },
+          "park": {
+            "low": 0.38,
+            "mid": 3.13,
+            "high": 7.25,
+            "unit": "USD/month",
+            "confidence": "model (assumed inputs)",
+            "basis": "0.1%-0.6% of US searches land on a parked page at ~$0.038/visit"
+          },
+          "site_flip_projected": {
+            "low": 0,
+            "mid": 47118.42,
+            "high": 188140.71,
+            "unit": "USD one-time, projected",
+            "confidence": "low: only realizable after about 3 months of proven profit",
+            "basis": "15-35x monthly net profit of the lead_rent scenario"
+          },
+          "domain_only_flip": {
+            "low": null,
+            "mid": null,
+            "high": null,
+            "unit": "USD one-time",
+            "confidence": "uncalibrated",
+            "basis": "Needs sold-price comps (e.g. NameBio) to estimate; the CPC x volume x COMP shortcut is not a price."
+          }
+        },
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "kill_rule": "Kill if 0 conversions after 60 clicks.",
+        "scale_rule": "Scale when EPC >= $1.19 (1.25x CPC) over at least 100 clicks."
+      },
+      "inputs": {
+        "cpc": 0.95,
+        "volume_global": 90500,
+        "comp": 78,
+        "age_year": 2013,
+        "backlinks": 0,
+        "status": "unknown",
+        "notes": ""
+      },
+      "provenance": {
+        "model_version": "0.1.0-priors",
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "calibrated": false,
+        "calibration_n": 0,
+        "data_sources": [
+          "user-supplied keyword-tool fields (global volume, CPC, COMP)"
+        ],
+        "disclaimer": "Estimates come from a model with listed assumptions, not measured outcomes. Replace assumptions with real offers and log outcomes to calibrate."
+      }
+    },
+    {
+      "domain": "DogPoopScoop.com",
+      "verdict": "skip: failed test_budget",
+      "type": "lead",
+      "composite_score_0_to_5": 1.75,
+      "gates": [
+        {
+          "gate": "test_budget",
+          "status": "fail",
+          "detail": "CPC $3.73 vs max $3.00 ($300 budget / 100 clicks)"
+        },
+        {
+          "gate": "trademark",
+          "status": "pass",
+          "detail": "No brand term matched (heuristic only; not a legal clearance)."
+        },
+        {
+          "gate": "restricted_category",
+          "status": "pass",
+          "detail": "No restricted-category term matched."
+        },
+        {
+          "gate": "us_market_fit",
+          "status": "pass",
+          "detail": "No foreign-market term matched."
+        },
+        {
+          "gate": "tld_length",
+          "status": "pass",
+          "detail": ".com, 12 chars"
+        },
+        {
+          "gate": "name_quality",
+          "status": "pass",
+          "detail": "No known typo pattern."
+        }
+      ],
+      "subscores": {
+        "headroom": 0,
+        "speed": 1,
+        "auction": 1,
+        "intent": 4,
+        "offer": 2,
+        "build": 5,
+        "resale": 4
+      },
+      "economics": {
+        "cpc": 3.73,
+        "epc": 3.6,
+        "epc_to_cpc": 0.97,
+        "assumed_payout_per_conversion": 45.0,
+        "assumed_cvr": 0.08,
+        "breakeven_payout_per_conversion": 58.28,
+        "breakeven_cvr_at_assumed_payout": 0.1036,
+        "target_roi": 0.25,
+        "clicks_to_5_clients": 417,
+        "cost_to_5_clients": 1554
+      },
+      "yield": {
+        "monthly_ad_budget": 1000.0,
+        "us_volume_estimate": 8880,
+        "paid_click_capacity": 533,
+        "best_use": "park",
+        "scenarios": {
+          "lead_rent": {
+            "low": -701.15,
+            "mid": -44.85,
+            "high": 1119.0,
+            "unit": "USD/month net of ad spend",
+            "confidence": "model (assumed inputs)",
+            "basis": "$1000/mo budget at $3.73 CPC; 8.0% click->lead; $45.00 per lead; click capacity ~533/mo from ~8880 US searches",
+            "capped_by_volume": false,
+            "modeled_clicks_mid": 268,
+            "modeled_spend_mid": 1000.0
+          },
+          "park": {
+            "low": 0.32,
+            "mid": 2.97,
+            "high": 6.95,
+            "unit": "USD/month",
+            "confidence": "model (assumed inputs)",
+            "basis": "0.1%-0.6% of US searches land on a parked page at ~$0.149/visit"
+          },
+          "site_flip_projected": {
+            "low": 0,
+            "mid": 0,
+            "high": 39165.06,
+            "unit": "USD one-time, projected",
+            "confidence": "low: only realizable after about 3 months of proven profit",
+            "basis": "15-35x monthly net profit of the lead_rent scenario"
+          },
+          "domain_only_flip": {
+            "low": null,
+            "mid": null,
+            "high": null,
+            "unit": "USD one-time",
+            "confidence": "uncalibrated",
+            "basis": "Needs sold-price comps (e.g. NameBio) to estimate; the CPC x volume x COMP shortcut is not a price."
+          }
+        },
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "kill_rule": "Kill if 0 conversions after 40 clicks.",
+        "scale_rule": "Scale when EPC >= $4.66 (1.25x CPC) over at least 100 clicks."
+      },
+      "inputs": {
+        "cpc": 3.73,
+        "volume_global": 22200,
+        "comp": 100,
+        "age_year": 2001,
+        "backlinks": 0,
+        "status": "unknown",
+        "notes": ""
+      },
+      "provenance": {
+        "model_version": "0.1.0-priors",
+        "assumptions": [
+          "cvr",
+          "payout",
+          "close",
+          "us_share"
+        ],
+        "calibrated": false,
+        "calibration_n": 0,
+        "data_sources": [
+          "user-supplied keyword-tool fields (global volume, CPC, COMP)"
+        ],
+        "disclaimer": "Estimates come from a model with listed assumptions, not measured outcomes. Replace assumptions with real offers and log outcomes to calibrate."
+      }
+    }
+  ]
+}
