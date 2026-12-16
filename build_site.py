@@ -241,19 +241,19 @@ def build():
 
 <section id=pricing aria-labelledby=price-h><h2 id=price-h>Pricing</h2><p class=meta>Launch pricing, subject to change. No free plan beyond the sample above.</p>
 <div class=grid>
-<div class=card><h3>Preview</h3><div class=price>$0</div><p>The sample board and JSON you see here.</p></div>
-<div class=card><h3>Board</h3><div class=price>$39<small> /mo</small></div><p>Full ranked board, filters, saved alerts, CSV and JSON export.</p><a class="btn primary off" id=buy-board href="#pricing">Opens soon</a></div>
-<div class=card><h3>Agents</h3><div class=price>$49<small> /1,000 calls</small></div><p>API and MCP credits. No seat fee.</p><a class="btn primary off" id=buy-agents href="#pricing">Opens soon</a></div>
+<div class=card><h3>Preview</h3><div class=price>$0</div><p>The sample board and JSON you see here. A free daily top 3 follows with live data.</p></div>
+<div class=card><h3>Board</h3><div class=price>$1<small> first month</small></div><p><b>Then $9/mo or $99/yr.</b> The daily list of 10-15 picks, a yield card for each, and alerts when a pick is about to close.</p><p class=meta>Not live yet. Opens when live data ships.</p><a class="btn primary off" id=buy-board href="#pricing">Opens soon</a><a class="btn off" id=buy-board-year href="#pricing">Annual, $99</a></div>
+<div class=card><h3>Agents</h3><div class=price>$49<small> /1,000 calls</small></div><p>API and MCP credits, separate from the Board. No seat fee.</p><p class=meta>Starts when the hosted endpoint ships.</p><a class="btn primary off" id=buy-agents href="#pricing">Opens soon</a></div>
 </div>
 <p class=meta style="margin-top:16px">Checkout is run by Lemon Squeezy. Paid tiers open when the store is connected; until then the buttons stay off rather than going nowhere.</p></section>
 
 <section aria-labelledby=faq-h><h2 id=faq-h>Questions</h2>{faq_html}</section>
 {foot().replace('</main>', '</main>', 1)}""".replace("</body></html>", """<script src="/config.js"></script><script>
-(function(){var c=window.DELVER_CHECKOUT||{};[["buy-board","board","Join the Board"],["buy-agents","agents","Get credits"]].forEach(function(p){
+(function(){var c=window.DELVER_CHECKOUT||{};[["buy-board","board","Start for $1"],["buy-board-year","boardYear","Annual, $99"],["buy-agents","agents","Get credits"]].forEach(function(p){
 var a=document.getElementById(p[0]);if(a&&c[p[1]]){a.href=c[p[1]];a.className=a.className.replace(" off","");a.textContent=p[2]}})})();
 </script></body></html>""")
     (OUT / "index.html").write_text(index)
-    (OUT / "config.js").write_text("// Paste Lemon Squeezy checkout URLs here. Empty = buttons stay disabled.\nwindow.DELVER_CHECKOUT = { board: \"\", agents: \"\" };\n")
+    (OUT / "config.js").write_text("// Paste Lemon Squeezy checkout URLs here. Empty = buttons stay disabled.\nwindow.DELVER_CHECKOUT = { board: \"\", boardYear: \"\", agents: \"\" };\n")
 
     board_ld = [org(), crumbs("Board", "/board.html")]
     board = head(f"Yield Board: {len(rows)} domains ranked | {BRAND}", f"Sortable board of {len(rows)} domains with score, EPC/CPC, break-even payout and modeled monthly yield. Sample data, updated {TODAY}.",

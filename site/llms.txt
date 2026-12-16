@@ -1,6 +1,6 @@
 # DomainDelver
 
-> Domain yield intelligence: a score, break-even payout and modeled monthly yield for each domain, plus a ledger of real outcomes. Current public data is a sample of 10 names from one scan on 2026-12-15. All dollar figures are modeled from assumed inputs, not measured results. Updated 2026-12-15.
+> Domain yield intelligence: a score, break-even payout and modeled monthly yield for each domain, plus a ledger of real outcomes. Current public data is a sample of 10 names from one scan on 2026-12-15. All dollar figures are modeled from assumed inputs, not measured results. Updated 2026-12-16.
 
 ## Data
 - [Board rows (JSON)](https://domaindelver.com/data/board.json): ranked rows with score, EPC/CPC, break-even, cost to 5 clients, assumptions.

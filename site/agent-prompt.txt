@@ -1,6 +1,6 @@
 You are helping me evaluate domain names using DomainDelver (https://domaindelver.com). Follow these steps.
 
-DATA (static JSON, no key, CORS open; updated 2026-12-15):
+DATA (static JSON, no key, CORS open; updated 2026-12-16):
 - Board rows: https://domaindelver.com/data/board.json
 - Full cards: https://domaindelver.com/data/cards.json
 - JSON Schema: https://domaindelver.com/data/board.schema.json

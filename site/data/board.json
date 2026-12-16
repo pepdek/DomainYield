@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "DomainDelver",
-    "generated": "2026-12-15",
+    "generated": "2026-12-16",
     "model_version": "0.1.0-priors",
     "kind": "sample",
     "disclaimer": "Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card's provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.",
