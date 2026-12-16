@@ -1,40 +1,97 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>For Your Agents | DomainDelver</title><meta name=description content="Machine-readable domain yield data, a JSON schema, llms.txt and MCP tools.">
+<title>For Your Agents: JSON, schema, llms.txt | DomainDelver</title><meta name=description content="Machine-readable domain yield data, a JSON schema, llms.txt and MCP tools. Static files, no key."><meta name=robots content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name=theme-color content="#EEEFED"><link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23EEEFED'/%3E%3Cpath d='M9 7h7a9 9 0 0 1 0 18H9z' fill='none' stroke='%23165E83' stroke-width='3'/%3E%3C/svg%3E">
 <link rel=canonical href="https://domaindelver.com/for-agents.html">
 <link rel=alternate type="application/json" href="https://domaindelver.com/data/board.json" title="Yield board (JSON)">
 <link rel=alternate type="text/plain" href="https://domaindelver.com/llms.txt" title="llms.txt">
-<meta property=og:title content="For Your Agents | DomainDelver"><meta property=og:description content="Machine-readable domain yield data, a JSON schema, llms.txt and MCP tools.">
+<meta property=og:type content=website><meta property=og:site_name content="DomainDelver"><meta property=og:url content="https://domaindelver.com/for-agents.html">
+<meta property=og:title content="For Your Agents: JSON, schema, llms.txt | DomainDelver"><meta property=og:description content="Machine-readable domain yield data, a JSON schema, llms.txt and MCP tools. Static files, no key.">
+<meta property=og:image content="https://domaindelver.com/og.png"><meta property=og:image:width content=1200><meta property=og:image:height content=630>
+<meta name=twitter:card content=summary_large_image><meta name=twitter:title content="For Your Agents: JSON, schema, llms.txt | DomainDelver"><meta name=twitter:description content="Machine-readable domain yield data, a JSON schema, llms.txt and MCP tools. Static files, no key.">
 <style>
-:root{--ink:#111;--paper:#fff;--accent:#0a7d4f;--mute:#666;--line:#e4e4e4;--soft:#f6f5f1}
-*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper)}
-a{color:var(--accent)}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
-nav b{font-size:18px;letter-spacing:-.2px}nav a{margin-left:14px;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:15px}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:56px 0 14px;letter-spacing:-1px}
-h2{font-size:26px;margin:0 0 10px;letter-spacing:-.4px}section{padding:44px 0;border-top:1px solid var(--line)}
-.sub{font-size:20px;color:var(--mute);max-width:620px}.btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 22px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:18px}
-.btn.off{background:#bbb;pointer-events:none}
-table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--soft)}
-.chip{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}.chip.live{background:#e6f4ec;border-color:#b9dcc9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{border:1px solid var(--line);border-radius:10px;padding:18px}
-.card h3{margin:0 0 6px}.price{font-size:32px;font-weight:700}.note{background:#fff7e0;border-left:4px solid #c68a00;padding:10px 14px;font-size:14px;margin:20px 0}
-code,pre{font:14px ui-monospace,Menlo,monospace;background:var(--soft)}pre{padding:14px;overflow:auto;border-radius:8px}code{padding:1px 5px;border-radius:4px}
-footer{padding:36px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-</style></head><body><div class=wrap>
-<nav><b><a href="/" style="margin:0">DomainDelver</a></b><span><a href="/board.html">Board</a><a href="/for-agents.html">For Your Agents</a><a href="/#pricing">Pricing</a></span></nav>
-<h1>For your agents.</h1>
-<p class=sub>Structured data first. No scraping, no HTML parsing.</p>
+:root{--bg:#EEEFED;--paper:#F8F9F7;--ink:#23262A;--mute:#5B6068;--rule:#BDC0BA;--ctl:#6F767E;--hover:#E4E6E3;
+--accent:#165E83;--bad:#8C4A3F;--r:6px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;left:-999px}.skip-link:focus{left:12px;top:8px;background:var(--paper);padding:8px 12px;border:1px solid var(--ctl);z-index:9}
+header.site{border-bottom:1px solid var(--rule)}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:20px 0}
+nav .brand{font-weight:650;font-size:17px;letter-spacing:-.2px;color:var(--ink);text-decoration:none}
+nav .links a{margin-left:24px;color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}
+nav .links a:hover,nav .links a[aria-current]{color:var(--ink)}
+nav .links a[aria-current]{border-bottom:1px solid var(--ink)}
+main{display:block}
+main.wide,.wrap.wide{max-width:1200px}td .sub{min-width:240px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+h1{font-size:clamp(34px,6.2vw,56px);line-height:1.04;font-weight:650;letter-spacing:-1.4px;margin:72px 0 20px;max-width:15em}
+h2{font-size:24px;line-height:1.2;font-weight:650;letter-spacing:-.4px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lede{font-size:19px;line-height:1.5;color:var(--mute);max-width:36em;margin-bottom:28px}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+.meta{font-size:13px;color:var(--mute)}
+.btn,button.btn{display:inline-block;font:inherit;font-size:15px;font-weight:550;line-height:1;padding:13px 20px;margin:0 10px 10px 0;background:transparent;
+color:var(--ink);border:1px solid var(--ink);border-radius:var(--r);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{border-color:var(--accent);color:var(--accent)}.btn.primary:hover{background:var(--accent);color:var(--paper)}
+.btn.off{border-color:var(--rule);color:var(--mute);pointer-events:none;background:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);margin:8px 0 0}
+.stat{padding:22px 22px 20px;border-right:1px solid var(--rule)}.stat:last-child{border-right:0}
+.stat .n{display:block;font-size:40px;line-height:1;font-weight:650;letter-spacing:-1px}
+.stat .l{display:block;margin-top:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:left;padding:14px 18px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--rule)}
+th,td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:550;color:var(--mute);white-space:nowrap;background:var(--paper)}
+th[aria-sort]{cursor:pointer}th[aria-sort]:hover{color:var(--ink)}
+tbody tr:hover{background:var(--hover)}
+td.num{text-align:right;white-space:nowrap}th.num{text-align:right}
+.dom{font-size:17px;font-weight:650;letter-spacing:-.2px}
+.sub{display:block;font-size:13px;color:var(--mute);font-weight:400;letter-spacing:0;max-width:34em;margin-top:2px}
+.big{font-size:24px;font-weight:650;letter-spacing:-.5px;line-height:1.1}
+.good{color:var(--accent)}.bad{color:var(--bad)}
+tr.skip{opacity:.55}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--rule);border-radius:99px;color:var(--mute);background:transparent;white-space:nowrap}
+.tag.live{border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{border:1px solid var(--rule);border-radius:var(--r);padding:26px;background:var(--paper)}
+.card .price{font-size:40px;font-weight:650;letter-spacing:-1px;line-height:1.1;margin:6px 0 12px}.price small{font-size:15px;font-weight:400;color:var(--mute);letter-spacing:0}
+.note{border:1px solid var(--rule);border-left:3px solid var(--ctl);background:var(--paper);padding:12px 16px;font-size:14px;color:var(--mute);margin:20px 0;border-radius:var(--r)}
+code,pre{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+code{background:var(--hover);padding:1px 6px;border-radius:4px}
+pre{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:18px;overflow:auto}
+details{border-top:1px solid var(--rule);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:16px}details p{margin:10px 0 0;color:var(--mute);max-width:40em}
+ul.plain{padding-left:20px;margin:0 0 14px}ul.plain li{margin:6px 0}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--mute)}
+input[type=text],input[type=search],input[type=number]{font:inherit;font-size:14px;padding:9px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--ctl);border-radius:var(--r)}
+footer{padding:40px 0 56px;border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
+footer nav,footer .flinks{display:flex;gap:6px 22px;flex-wrap:wrap;padding:0 0 16px}footer a{color:var(--mute)}
+@media(max-width:600px){.wrap{padding:0 18px}h1{margin-top:44px}section{padding:40px 0}.stat{border-right:0;border-bottom:1px solid var(--rule)}.stat:last-child{border-bottom:0}
+nav .links a{margin:0 18px 0 0}th,td{padding:14px 14px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .12s,color .12s}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://domaindelver.com/#org","name":"DomainDelver","url":"https://domaindelver.com/","description":"Yield estimates, break-even math and an outcome ledger for domains, for people and agents."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DomainDelver","item":"https://domaindelver.com/"},{"@type":"ListItem","position":2,"name":"For Your Agents","item":"https://domaindelver.com/for-agents.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"DomainDelver yield board sample","description":"Scores, EPC/CPC, break-even payout and modeled monthly yield for 10 domains from one scan on 2026-12-15. Modeled from assumed inputs; not measured results.","url":"https://domaindelver.com/for-agents.html","dateModified":"2026-12-15","isAccessibleForFree":true,"creator":{"@id":"https://domaindelver.com/#org"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://domaindelver.com/data/board.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://domaindelver.com/data/cards.json"}]}</script></head><body><a class=skip-link href="#main">Skip to content</a>
+<header class=site><div class="wrap"><nav aria-label=Primary><a class=brand href="/">DomainDelver</a><span class=links><a href="/board.html">Board</a><a href="/for-agents.html" aria-current=page>For Your Agents</a><a href="/methodology.html">Methodology</a><a href="/#pricing">Pricing</a></span></nav></div></header>
+<main id=main class="wrap">
+<h1 style="margin-top:56px">For your agents.</h1>
+<p class=lede>Structured data first. No scraping, no HTML parsing.</p>
 
-<section><h2>Read now (no key, static files)</h2><table>
-<tr><th>Resource</th><th>URL</th></tr>
+<section aria-labelledby=read><h2 id=read>Read now (no key, static files)</h2>
+<div class=tablewrap role=region aria-label="Data resources" tabindex=0><table><thead><tr><th scope=col>Resource</th><th scope=col>URL</th></tr></thead><tbody>
 <tr><td>Board rows (JSON)</td><td><a href="/data/board.json">https://domaindelver.com/data/board.json</a></td></tr>
 <tr><td>Full Yield Cards (JSON)</td><td><a href="/data/cards.json">https://domaindelver.com/data/cards.json</a></td></tr>
 <tr><td>JSON Schema for board rows</td><td><a href="/data/board.schema.json">https://domaindelver.com/data/board.schema.json</a></td></tr>
-<tr><td>llms.txt</td><td><a href="/llms.txt">https://domaindelver.com/llms.txt</a></td></tr>
-</table>
-<p>Current data is a <b>sample</b> of 10 names from one scan on 2026-12-15. It is not a live feed.</p></section>
+<tr><td>llms.txt</td><td><a href="/llms.txt">https://domaindelver.com/llms.txt</a></td></tr></tbody></table></div>
+<p style="margin-top:16px">Current data is a <b>sample</b> of 10 names from one scan on 2026-12-15. It is not a live feed. Updated 2026-12-15.</p></section>
 
-<section><h2>A row, as an agent sees it</h2><pre>{
+<section aria-labelledby=row><h2 id=row>A row, as an agent sees it</h2><pre>{
   &quot;domain&quot;: &quot;TravelingTrailer.com&quot;,
   &quot;score&quot;: 3.75,
   &quot;epc_cpc&quot;: 5.37,
@@ -42,20 +99,20 @@ footer{padding:36px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
   &quot;cost5&quot;: 279,
   &quot;assumed&quot;: &quot;cvr, payout, close, us_share&quot;
 }</pre>
-<p>Fields: <code>score</code> 0-5, <code>epc_cpc</code> (1.25 or more clears the 25% return gate), <code>breakeven</code> payout per conversion, <code>cost5</code> modeled spend to 5 clients, <code>assumed</code> the inputs that were guessed, not measured.</p></section>
+<p>Fields: <code>score</code> 0-5, <code>epc_cpc</code> (1.25 or more clears the 25% return gate), <code>breakeven</code> payout per conversion, <code>cost5</code> modeled spend to 5 clients, <code>assumed</code> the inputs that were guessed, not measured. See <a href="/methodology.html">Methodology</a>.</p></section>
 
-<section><h2>Rules for using this data</h2><ul>
+<section aria-labelledby=rules><h2 id=rules>Rules for using this data</h2><ul class=plain>
 <li>Treat every dollar estimate as a model output. Always pass along the <code>assumed</code> list.</li>
 <li>Do not present <code>verdict</code> as advice to buy. Gates are keyword heuristics, not legal clearance.</li>
 <li>Check availability and trademarks yourself before spending money.</li></ul></section>
 
-<section><h2>MCP tools</h2>
+<section aria-labelledby=mcp><h2 id=mcp>MCP tools</h2>
 <p>The server runs locally over stdio today. A hosted remote endpoint is <b>not live yet</b>; this page will say so when it is.</p>
-<table><tr><th>Tool</th><th>Stage</th><th>Status</th></tr>
-<tr><td><code>import_drop_list</code></td><td>find</td><td>live</td></tr>
-<tr><td><code>yield_card_for</code>, <code>score_batch</code></td><td>score, estimate yield</td><td>live</td></tr>
-<tr><td><code>log_outcome</code>, <code>ledger_summary</code></td><td>log outcomes</td><td>live</td></tr>
-<tr><td><code>generate_landing_page</code></td><td>deploy</td><td>partial</td></tr>
-<tr><td><code>backorder</code>, <code>deploy_site</code></td><td>backorder, deploy</td><td>stubs, no action taken</td></tr></table>
-<p>Agent credits ($49 per 1,000 calls) start when the hosted endpoint ships. <a href="/#pricing">See pricing</a>.</p></section>
-<footer><p>Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card&#x27;s provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.</p><p>DomainDelver is independent and not affiliated with ExpiredDomains.net, CatchDoms, DataForSEO or NameBio.</p></footer></div></body></html>
+<div class=tablewrap role=region aria-label="MCP tools" tabindex=0><table><thead><tr><th scope=col>Tool</th><th scope=col>Stage</th><th scope=col>Status</th></tr></thead><tbody>
+<tr><td><code>import_drop_list</code></td><td>find</td><td><span class="tag live">live</span></td></tr>
+<tr><td><code>yield_card_for</code>, <code>score_batch</code></td><td>score, estimate yield</td><td><span class="tag live">live</span></td></tr>
+<tr><td><code>log_outcome</code>, <code>ledger_summary</code></td><td>log outcomes</td><td><span class="tag live">live</span></td></tr>
+<tr><td><code>generate_landing_page</code></td><td>deploy</td><td><span class=tag>partial</span></td></tr>
+<tr><td><code>backorder</code>, <code>deploy_site</code></td><td>backorder, deploy</td><td><span class=tag>stubs, no action taken</span></td></tr></tbody></table></div>
+<p style="margin-top:16px">Agent credits ($49 per 1,000 calls) start when the hosted endpoint ships. <a href="/#pricing">See pricing</a>.</p></section>
+</main><footer><div class=wrap><div class=flinks><a href="/">Home</a><a href="/board.html">Board</a><a href="/for-agents.html">For Your Agents</a><a href="/methodology.html">Methodology</a><a href="/llms.txt">llms.txt</a><a href="/data/board.json">Data (JSON)</a></div><p>Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card&#x27;s provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.</p><p>DomainDelver is independent and not affiliated with ExpiredDomains.net, CatchDoms, DataForSEO or NameBio. Last updated 2026-12-15.</p></div></footer></body></html>

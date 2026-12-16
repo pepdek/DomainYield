@@ -1,0 +1,110 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Methodology: how DomainDelver scores domains</title><meta name=description content="The gates, the 0-5 rubric weights, the assumed priors and the break-even formulas behind every score. Nothing hidden."><meta name=robots content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name=theme-color content="#EEEFED"><link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23EEEFED'/%3E%3Cpath d='M9 7h7a9 9 0 0 1 0 18H9z' fill='none' stroke='%23165E83' stroke-width='3'/%3E%3C/svg%3E">
+<link rel=canonical href="https://domaindelver.com/methodology.html">
+<link rel=alternate type="application/json" href="https://domaindelver.com/data/board.json" title="Yield board (JSON)">
+<link rel=alternate type="text/plain" href="https://domaindelver.com/llms.txt" title="llms.txt">
+<meta property=og:type content=website><meta property=og:site_name content="DomainDelver"><meta property=og:url content="https://domaindelver.com/methodology.html">
+<meta property=og:title content="Methodology: how DomainDelver scores domains"><meta property=og:description content="The gates, the 0-5 rubric weights, the assumed priors and the break-even formulas behind every score. Nothing hidden.">
+<meta property=og:image content="https://domaindelver.com/og.png"><meta property=og:image:width content=1200><meta property=og:image:height content=630>
+<meta name=twitter:card content=summary_large_image><meta name=twitter:title content="Methodology: how DomainDelver scores domains"><meta name=twitter:description content="The gates, the 0-5 rubric weights, the assumed priors and the break-even formulas behind every score. Nothing hidden.">
+<style>
+:root{--bg:#EEEFED;--paper:#F8F9F7;--ink:#23262A;--mute:#5B6068;--rule:#BDC0BA;--ctl:#6F767E;--hover:#E4E6E3;
+--accent:#165E83;--bad:#8C4A3F;--r:6px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;left:-999px}.skip-link:focus{left:12px;top:8px;background:var(--paper);padding:8px 12px;border:1px solid var(--ctl);z-index:9}
+header.site{border-bottom:1px solid var(--rule)}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:20px 0}
+nav .brand{font-weight:650;font-size:17px;letter-spacing:-.2px;color:var(--ink);text-decoration:none}
+nav .links a{margin-left:24px;color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}
+nav .links a:hover,nav .links a[aria-current]{color:var(--ink)}
+nav .links a[aria-current]{border-bottom:1px solid var(--ink)}
+main{display:block}
+main.wide,.wrap.wide{max-width:1200px}td .sub{min-width:240px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+h1{font-size:clamp(34px,6.2vw,56px);line-height:1.04;font-weight:650;letter-spacing:-1.4px;margin:72px 0 20px;max-width:15em}
+h2{font-size:24px;line-height:1.2;font-weight:650;letter-spacing:-.4px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lede{font-size:19px;line-height:1.5;color:var(--mute);max-width:36em;margin-bottom:28px}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+.meta{font-size:13px;color:var(--mute)}
+.btn,button.btn{display:inline-block;font:inherit;font-size:15px;font-weight:550;line-height:1;padding:13px 20px;margin:0 10px 10px 0;background:transparent;
+color:var(--ink);border:1px solid var(--ink);border-radius:var(--r);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{border-color:var(--accent);color:var(--accent)}.btn.primary:hover{background:var(--accent);color:var(--paper)}
+.btn.off{border-color:var(--rule);color:var(--mute);pointer-events:none;background:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);margin:8px 0 0}
+.stat{padding:22px 22px 20px;border-right:1px solid var(--rule)}.stat:last-child{border-right:0}
+.stat .n{display:block;font-size:40px;line-height:1;font-weight:650;letter-spacing:-1px}
+.stat .l{display:block;margin-top:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:left;padding:14px 18px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--rule)}
+th,td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:550;color:var(--mute);white-space:nowrap;background:var(--paper)}
+th[aria-sort]{cursor:pointer}th[aria-sort]:hover{color:var(--ink)}
+tbody tr:hover{background:var(--hover)}
+td.num{text-align:right;white-space:nowrap}th.num{text-align:right}
+.dom{font-size:17px;font-weight:650;letter-spacing:-.2px}
+.sub{display:block;font-size:13px;color:var(--mute);font-weight:400;letter-spacing:0;max-width:34em;margin-top:2px}
+.big{font-size:24px;font-weight:650;letter-spacing:-.5px;line-height:1.1}
+.good{color:var(--accent)}.bad{color:var(--bad)}
+tr.skip{opacity:.55}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--rule);border-radius:99px;color:var(--mute);background:transparent;white-space:nowrap}
+.tag.live{border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{border:1px solid var(--rule);border-radius:var(--r);padding:26px;background:var(--paper)}
+.card .price{font-size:40px;font-weight:650;letter-spacing:-1px;line-height:1.1;margin:6px 0 12px}.price small{font-size:15px;font-weight:400;color:var(--mute);letter-spacing:0}
+.note{border:1px solid var(--rule);border-left:3px solid var(--ctl);background:var(--paper);padding:12px 16px;font-size:14px;color:var(--mute);margin:20px 0;border-radius:var(--r)}
+code,pre{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+code{background:var(--hover);padding:1px 6px;border-radius:4px}
+pre{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:18px;overflow:auto}
+details{border-top:1px solid var(--rule);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:16px}details p{margin:10px 0 0;color:var(--mute);max-width:40em}
+ul.plain{padding-left:20px;margin:0 0 14px}ul.plain li{margin:6px 0}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--mute)}
+input[type=text],input[type=search],input[type=number]{font:inherit;font-size:14px;padding:9px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--ctl);border-radius:var(--r)}
+footer{padding:40px 0 56px;border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
+footer nav,footer .flinks{display:flex;gap:6px 22px;flex-wrap:wrap;padding:0 0 16px}footer a{color:var(--mute)}
+@media(max-width:600px){.wrap{padding:0 18px}h1{margin-top:44px}section{padding:40px 0}.stat{border-right:0;border-bottom:1px solid var(--rule)}.stat:last-child{border-bottom:0}
+nav .links a{margin:0 18px 0 0}th,td{padding:14px 14px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .12s,color .12s}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://domaindelver.com/#org","name":"DomainDelver","url":"https://domaindelver.com/","description":"Yield estimates, break-even math and an outcome ledger for domains, for people and agents."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DomainDelver","item":"https://domaindelver.com/"},{"@type":"ListItem","position":2,"name":"Methodology","item":"https://domaindelver.com/methodology.html"}]}</script></head><body><a class=skip-link href="#main">Skip to content</a>
+<header class=site><div class="wrap"><nav aria-label=Primary><a class=brand href="/">DomainDelver</a><span class=links><a href="/board.html">Board</a><a href="/for-agents.html">For Your Agents</a><a href="/methodology.html" aria-current=page>Methodology</a><a href="/#pricing">Pricing</a></span></nav></div></header>
+<main id=main class="wrap">
+<h1 style="margin-top:56px">Methodology.</h1>
+<p class=lede>How a name becomes a score. Model version <code>0.1.0-priors</code>, updated 2026-12-15.</p>
+
+<section aria-labelledby=econ><h2 id=econ>The break-even math</h2>
+<ul class=plain>
+<li><b>EPC</b> (earnings per click) = payout x conversion rate for lead gen, or order value x commission x conversion rate for ecommerce.</li>
+<li>A 25% return needs EPC of at least 1.25 x CPC.</li>
+<li><b>Break-even payout</b> per conversion = 1.25 x CPC / conversion rate.</li>
+<li><b>Clicks to 5 clients</b> = 5 / (conversion rate x close rate).</li>
+<li><b>Budget gate:</b> a first test of $300 must buy 100 clicks, so CPC must be at most $3.00, with a flag band up to 15% over.</li></ul></section>
+
+<section aria-labelledby=gates><h2 id=gates>Hard gates</h2>
+<p>A name that fails a gate is skipped, whatever its score: <code>test_budget</code>, <code>trademark</code>, <code>restricted_category</code>, <code>us_market_fit</code>, <code>tld_length</code>, <code>name_quality</code>. Gates are keyword heuristics, not legal clearance.</p></section>
+
+<section aria-labelledby=rubric><h2 id=rubric>The 0-5 rubric</h2>
+<div class=tablewrap style="max-width:360px"><table><thead><tr><th scope=col>Factor</th><th scope=col class=num>Weight</th></tr></thead><tbody><tr><td>headroom</td><td class=num>30%</td></tr><tr><td>speed</td><td class=num>20%</td></tr><tr><td>resale</td><td class=num>15%</td></tr><tr><td>auction</td><td class=num>10%</td></tr><tr><td>intent</td><td class=num>10%</td></tr><tr><td>offer</td><td class=num>10%</td></tr><tr><td>build</td><td class=num>5%</td></tr></tbody></table></div></section>
+
+<section aria-labelledby=priors><h2 id=priors>Assumed priors (not measured)</h2>
+<ul class=plain>
+<li><b>Lead gen:</b> $45 payout, 8% conversion, 15% close.</li>
+<li><b>B2B:</b> $55 payout, 5% conversion, 20% close.</li>
+<li><b>Ecommerce:</b> $400 order value, 6% commission, 0.8% conversion.</li>
+<li><b>US share of global search volume:</b> 40% unless set per name. A rule of thumb, not a standard.</li></ul>
+<p>These are placeholders. A high score that rests on an assumed payout is a prior artifact, not evidence. Each row's <code>assumed</code> field lists what was guessed.</p></section>
+
+<section aria-labelledby=ledger><h2 id=ledger>The ledger</h2>
+<p>Log spend, clicks, conversions and revenue per domain. Once a category has 3 or more domains and 150 or more clicks, observed conversion and payout are blended into the priors, weighted by sample size, so estimates move toward what actually happened.</p></section>
+</main><footer><div class=wrap><div class=flinks><a href="/">Home</a><a href="/board.html">Board</a><a href="/for-agents.html">For Your Agents</a><a href="/methodology.html">Methodology</a><a href="/llms.txt">llms.txt</a><a href="/data/board.json">Data (JSON)</a></div><p>Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card&#x27;s provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.</p><p>DomainDelver is independent and not affiliated with ExpiredDomains.net, CatchDoms, DataForSEO or NameBio. Last updated 2026-12-15.</p></div></footer></body></html>

@@ -51,57 +51,81 @@ def build_rows(cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return rows
 
 
-PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Yield Board</title>
-<style>
-body{font:15px system-ui;margin:0;color:#111;background:#fafafa}
-header{padding:16px 20px;background:#111;color:#fff}
-header h1{margin:0;font-size:20px} header p{margin:4px 0 0;color:#bbb;font-size:13px}
-.bar{padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid #ddd}
-input{padding:6px 8px;border:1px solid #bbb;border-radius:6px}
-table{border-collapse:collapse;width:100%;background:#fff}
-th,td{padding:7px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top;font-size:14px}
-th{cursor:pointer;background:#f3f3f3;position:sticky;top:0}
-tr.skip{opacity:.5}
-.score{font-weight:700} .good{color:#0a7d4f} .meh{color:#8a6d00} .bad{color:#b3261e}
-.why{color:#444;font-size:13px;max-width:420px}
-.note{padding:10px 20px;background:#fff7e0;border-left:4px solid #c68a00;font-size:13px}
-</style>
-<header><h1>Yield Board</h1><p>__COUNT__ domains, ranked by score. Browse the top; open "why" to see the reasoning.</p></header>
-<div class=note><b>Model output, not measured results.</b> Payout and conversion are assumed priors unless you supplied real ones
-(see the Assumed column). Gates are keyword heuristics, not legal clearance. Log outcomes to calibrate.</div>
-<div class=bar><input id=q placeholder="filter domains" oninput=render()>
-<label><input type=checkbox id=hide checked onchange=render()> hide skipped</label>
-<label>min score <input id=min type=number step=0.25 value=0 style="width:70px" oninput=render()></label></div>
-<table><thead><tr id=h></tr></thead><tbody id=b></tbody></table>
-<script>
-const rows = __ROWS__;
-const cols=[["rank","#"],["domain","Domain"],["type","Type"],["score","Score"],["verdict","Verdict"],["epc_cpc","EPC/CPC"],
-["breakeven","Break-even $/conv"],["cost5","Est. cost to 5 clients"],["mid","Mid $/mo net"],["why","Why"],["assumed","Assumed"]];
-let sk="rank",dir=1;
-const h=document.getElementById("h");
-cols.forEach(([k,l])=>{const t=document.createElement("th");t.textContent=l;t.onclick=()=>{dir=(sk===k)?-dir:1;sk=k;render()};h.appendChild(t)});
-function cls(s){return s>=3.5?"good":s>=3?"meh":"bad"}
+COLS = [("rank", "#", False), ("domain", "Domain", False), ("score", "Score", True), ("verdict", "Verdict", False),
+        ("epc_cpc", "EPC/CPC", True), ("breakeven", "Break-even", True),
+        ("cost5", "Cost to 5", True), ("mid", "Mid / mo", True)]
+
+
+def _cls(score: float) -> str:
+    return "good" if score >= 3.5 else ("" if score >= 3 else "bad")
+
+
+def rows_html(rows: list[dict[str, Any]]) -> str:
+    """Server-rendered rows, so crawlers and agents that do not run JavaScript see the data."""
+    out = []
+    for r in rows:
+        mid = ("-$" if r["mid"] < 0 else "$") + f"{abs(r['mid']):,.0f}"
+        out.append(
+            f"<tr{' class=skip' if r['skip'] else ''}><td>{r['rank']}</td>"
+            f"<td><span class=dom>{html.escape(r['domain'])}</span> <span class=tag>{html.escape(r['type'])}</span>"
+            f"<span class=sub>{html.escape(r['why'])}</span><span class=sub>Assumed: {html.escape(r['assumed'])}</span></td>"
+            f"<td class=num><span class='big {_cls(r['score'])}'>{r['score']}</span></td>"
+            f"<td>{html.escape(r['verdict'])}</td><td class=num>{r['epc_cpc']}x</td>"
+            f"<td class=num>${r['breakeven']:,.0f}</td><td class=num>${r['cost5']:,.0f}</td>"
+            f"<td class=num><span class=big>{mid}</span></td></tr>")
+    return "".join(out)
+
+
+def table_html(rows: list[dict[str, Any]]) -> str:
+    th = "".join(
+        f"<th scope=col{' class=num' if num else ''} data-k={k} aria-sort=none tabindex=0>{label}</th>" for k, label, num in COLS)
+    return (f"<div class=tablewrap role=region aria-label='Yield board table' tabindex=0><table id=board>"
+            f"<caption>{len(rows)} domains ranked by score. Click a column to sort.</caption>"
+            f"<thead><tr>{th}</tr></thead><tbody id=b>{rows_html(rows)}</tbody></table></div>")
+
+
+CONTROLS = """<div class=bar><label>Filter <input type=search id=q placeholder="domain"></label>
+<label><input type=checkbox id=hide checked> hide skipped</label>
+<label>Min score <input id=min type=number step=0.25 value=0 style="width:80px"></label></div>"""
+
+SCRIPT = """<script>
+(function(){
+const rows=__ROWS__;let sk="rank",dir=1;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls=s=>s>=3.5?"good":s>=3?"":"bad";
 function render(){
  const q=document.getElementById("q").value.toLowerCase(),hide=document.getElementById("hide").checked,mn=+document.getElementById("min").value||0;
  const r=rows.filter(x=>(!hide||!x.skip)&&x.score>=mn&&x.domain.toLowerCase().includes(q))
   .sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*dir);
- const b=document.getElementById("b");b.textContent="";
- r.forEach(x=>{const tr=document.createElement("tr");if(x.skip)tr.className="skip";
-  cols.forEach(([k])=>{const td=document.createElement("td");let v=x[k];
-   if(k==="score"){td.className="score "+cls(v)}
-   if(k==="why"||k==="assumed")td.className="why";
-   if(k==="breakeven")v="$"+v.toFixed(0);if(k==="cost5")v="$"+Number(v).toLocaleString();if(k==="mid")v=(v<0?"-$":"$")+Math.abs(v).toFixed(0);
-   td.textContent=v;tr.appendChild(td)});b.appendChild(tr)});
+ document.getElementById("b").innerHTML=r.map(x=>{const mid=(x.mid<0?"-$":"$")+Math.abs(x.mid).toLocaleString(undefined,{maximumFractionDigits:0});
+  return "<tr"+(x.skip?" class=skip":"")+"><td>"+x.rank+"</td><td><span class=dom>"+esc(x.domain)+"</span> <span class=tag>"+esc(x.type)+"</span>"+
+  "<span class=sub>"+esc(x.why)+"</span><span class=sub>Assumed: "+esc(x.assumed)+"</span></td>"+
+  "<td class=num><span class='big "+cls(x.score)+"'>"+x.score+"</span></td><td>"+esc(x.verdict)+"</td><td class=num>"+x.epc_cpc+"x</td>"+
+  "<td class=num>$"+Math.round(x.breakeven).toLocaleString()+"</td><td class=num>$"+Number(x.cost5).toLocaleString()+"</td><td class=num><span class=big>"+mid+"</span></td></tr>"}).join("");
+ document.querySelectorAll("#board th").forEach(t=>t.setAttribute("aria-sort",t.dataset.k===sk?(dir>0?"ascending":"descending"):"none"));
 }
-render();
-</script>
-"""
+function sortBy(k){dir=(sk===k)?-dir:1;sk=k;render()}
+document.querySelectorAll("#board th").forEach(t=>{t.onclick=()=>sortBy(t.dataset.k);t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sortBy(t.dataset.k)}}});
+["q","hide","min"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+})();
+</script>"""
+
+NOTE = ("Model output, not measured results. Payout and conversion are assumed priors unless you supplied real ones "
+        "(see Assumed under each domain). Gates are keyword heuristics, not legal clearance. Log outcomes to calibrate.")
+
+
+def board_body(rows: list[dict[str, Any]]) -> str:
+    payload = json.dumps(rows).replace("</", "<\\/")
+    return (f"<div class=note>{html.escape(NOTE)}</div>{CONTROLS}{table_html(rows)}"
+            + SCRIPT.replace("__ROWS__", payload))
 
 
 def render(rows: list[dict[str, Any]]) -> str:
-    payload = json.dumps(rows).replace("</", "<\\/")
-    return PAGE.replace("__ROWS__", payload).replace("__COUNT__", html.escape(str(len(rows))))
+    """Standalone page for the CLI. The website builds its own page around board_body()."""
+    from .theme import CSS
+    return (f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+            f"<title>Yield Board</title><style>{CSS}</style><div class=wrap><h1 style='margin-top:40px;font-size:36px'>Yield Board</h1>"
+            f"<p class=lede>{len(rows)} domains, ranked by score.</p>{board_body(rows)}</div></html>")
 
 
 def main(argv=None) -> int:

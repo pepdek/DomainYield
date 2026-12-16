@@ -1,45 +1,108 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Yield Board</title>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Yield Board: 10 domains ranked | DomainDelver</title><meta name=description content="Sortable board of 10 domains with score, EPC/CPC, break-even payout and modeled monthly yield. Sample data, updated 2026-12-15."><meta name=robots content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name=theme-color content="#EEEFED"><link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23EEEFED'/%3E%3Cpath d='M9 7h7a9 9 0 0 1 0 18H9z' fill='none' stroke='%23165E83' stroke-width='3'/%3E%3C/svg%3E">
+<link rel=canonical href="https://domaindelver.com/board.html">
+<link rel=alternate type="application/json" href="https://domaindelver.com/data/board.json" title="Yield board (JSON)">
+<link rel=alternate type="text/plain" href="https://domaindelver.com/llms.txt" title="llms.txt">
+<meta property=og:type content=website><meta property=og:site_name content="DomainDelver"><meta property=og:url content="https://domaindelver.com/board.html">
+<meta property=og:title content="Yield Board: 10 domains ranked | DomainDelver"><meta property=og:description content="Sortable board of 10 domains with score, EPC/CPC, break-even payout and modeled monthly yield. Sample data, updated 2026-12-15.">
+<meta property=og:image content="https://domaindelver.com/og.png"><meta property=og:image:width content=1200><meta property=og:image:height content=630>
+<meta name=twitter:card content=summary_large_image><meta name=twitter:title content="Yield Board: 10 domains ranked | DomainDelver"><meta name=twitter:description content="Sortable board of 10 domains with score, EPC/CPC, break-even payout and modeled monthly yield. Sample data, updated 2026-12-15.">
 <style>
-body{font:15px system-ui;margin:0;color:#111;background:#fafafa}
-header{padding:16px 20px;background:#111;color:#fff}
-header h1{margin:0;font-size:20px} header p{margin:4px 0 0;color:#bbb;font-size:13px}
-.bar{padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid #ddd}
-input{padding:6px 8px;border:1px solid #bbb;border-radius:6px}
-table{border-collapse:collapse;width:100%;background:#fff}
-th,td{padding:7px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top;font-size:14px}
-th{cursor:pointer;background:#f3f3f3;position:sticky;top:0}
-tr.skip{opacity:.5}
-.score{font-weight:700} .good{color:#0a7d4f} .meh{color:#8a6d00} .bad{color:#b3261e}
-.why{color:#444;font-size:13px;max-width:420px}
-.note{padding:10px 20px;background:#fff7e0;border-left:4px solid #c68a00;font-size:13px}
-</style>
-<header><h1>Yield Board</h1><p>10 domains, ranked by score. Browse the top; open "why" to see the reasoning.</p></header>
-<div class=note><b>Model output, not measured results.</b> Payout and conversion are assumed priors unless you supplied real ones
-(see the Assumed column). Gates are keyword heuristics, not legal clearance. Log outcomes to calibrate.</div>
-<div class=bar><input id=q placeholder="filter domains" oninput=render()>
-<label><input type=checkbox id=hide checked onchange=render()> hide skipped</label>
-<label>min score <input id=min type=number step=0.25 value=0 style="width:70px" oninput=render()></label></div>
-<table><thead><tr id=h></tr></thead><tbody id=b></tbody></table>
-<script>
-const rows = [{"domain": "TravelingTrailer.com", "type": "lead", "score": 3.75, "verdict": "test: strong candidate", "skip": false, "epc_cpc": 5.37, "breakeven": 10.47, "cost5": 279, "cpc": 0.67, "low": 709.4, "mid": 4363.13, "high": 10842.5, "why": "EPC/CPC 5.37x on assumed inputs; break-even $10/conversion; ~$279 to reach 5 clients", "assumed": "cvr, payout, close, us_share", "rank": 1}, {"domain": "WrappingAuto.com", "type": "lead", "score": 3.4, "verdict": "test: only with a pre-sold buyer", "skip": false, "epc_cpc": 2.4, "breakeven": 23.44, "cost5": 625, "cpc": 1.5, "low": -242.0, "mid": 1390.0, "high": 4284.12, "why": "EPC/CPC 2.4x on assumed inputs; break-even $23/conversion; ~$625 to reach 5 clients", "assumed": "cvr, payout, close, us_share", "rank": 2}, {"domain": "FoamPolyurethane.com", "type": "b2b", "score": 3.3, "verdict": "test: only with a pre-sold buyer", "skip": false, "epc_cpc": 2.89, "breakeven": 23.75, "cost5": 475, "cpc": 0.95, "low": -83.68, "mid": 1884.74, "high": 5375.45, "why": "EPC/CPC 2.89x on assumed inputs; break-even $24/conversion; ~$475 to reach 5 clients", "assumed": "cvr, payout, close, us_share", "rank": 3}, {"domain": "LeaseAutomobiles.com", "type": "lead", "score": 2.75, "verdict": "watch: weak at current inputs", "skip": false, "epc_cpc": 1.35, "breakeven": 41.56, "cost5": 1108, "cpc": 2.66, "low": -576.92, "mid": 343.38, "high": 1975.4, "why": "EPC/CPC 1.35x on assumed inputs; break-even $42/conversion; ~$1,108 to reach 5 clients", "assumed": "cvr, payout, close, us_share", "rank": 4}, {"domain": "FlatTireRepairs.com", "type": "lead", "score": 2.15, "verdict": "watch: weak at current inputs", "skip": false, "epc_cpc": 1.1, "breakeven": 51.25, "cost5": 1367, "cpc": 3.28, "low": -658.78, "mid": 82.93, "high": 1140.56, "why": "EPC/CPC 1.1x on assumed inputs; break-even $51/conversion; ~$1,367 to reach 5 clients; flags: test_budget", "assumed": "cvr, payout, close, us_share", "rank": 5}, {"domain": "BikeRecumbent.com", "type": "ecom", "score": 2.1, "verdict": "watch: weak at current inputs", "skip": false, "epc_cpc": 0.26, "breakeven": 115.62, "cost5": 462, "cpc": 0.74, "low": -926.97, "mid": -750.54, "high": -437.66, "why": "EPC/CPC 0.26x on assumed inputs; break-even $116/conversion; ~$462 to reach 5 clients", "assumed": "cvr, aov, commission, us_share", "rank": 6}, {"domain": "TreadmillForHome.com", "type": "ecom", "score": 2.0, "verdict": "watch: weak at current inputs", "skip": false, "epc_cpc": 0.48, "breakeven": 62.5, "cost5": 250, "cpc": 0.4, "low": -847.94, "mid": -421.84, "high": 29.6, "why": "EPC/CPC 0.48x on assumed inputs; break-even $62/conversion; ~$250 to reach 5 clients", "assumed": "cvr, aov, commission", "rank": 7}, {"domain": "WoodFireSauna.com", "type": "ecom", "score": 1.75, "verdict": "skip: no use is profitable at these inputs", "skip": true, "epc_cpc": 0.14, "breakeven": 212.5, "cost5": 850, "cpc": 1.36, "low": -267.11, "mid": -195.01, "high": -136.09, "why": "EPC/CPC 0.14x on assumed inputs; break-even $212/conversion; ~$850 to reach 5 clients", "assumed": "cvr, aov, commission, us_share", "rank": 8}, {"domain": "DogPoopScoop.com", "type": "lead", "score": 1.75, "verdict": "skip: failed test_budget", "skip": true, "epc_cpc": 0.97, "breakeven": 58.28, "cost5": 1554, "cpc": 3.73, "low": -701.15, "mid": -44.85, "high": 1119.0, "why": "test_budget: CPC $3.73 vs max $3.00 ($300 budget / 100 clicks)", "assumed": "cvr, payout, close, us_share", "rank": 9}, {"domain": "GazeboAndPergola.com", "type": "ecom", "score": 1.25, "verdict": "skip: no use is profitable at these inputs", "skip": true, "epc_cpc": 0.09, "breakeven": 325.0, "cost5": 1300, "cpc": 2.08, "low": -609.51, "mid": -458.59, "high": -344.54, "why": "EPC/CPC 0.09x on assumed inputs; break-even $325/conversion; ~$1,300 to reach 5 clients", "assumed": "cvr, aov, commission, us_share", "rank": 10}];
-const cols=[["rank","#"],["domain","Domain"],["type","Type"],["score","Score"],["verdict","Verdict"],["epc_cpc","EPC/CPC"],
-["breakeven","Break-even $/conv"],["cost5","Est. cost to 5 clients"],["mid","Mid $/mo net"],["why","Why"],["assumed","Assumed"]];
-let sk="rank",dir=1;
-const h=document.getElementById("h");
-cols.forEach(([k,l])=>{const t=document.createElement("th");t.textContent=l;t.onclick=()=>{dir=(sk===k)?-dir:1;sk=k;render()};h.appendChild(t)});
-function cls(s){return s>=3.5?"good":s>=3?"meh":"bad"}
+:root{--bg:#EEEFED;--paper:#F8F9F7;--ink:#23262A;--mute:#5B6068;--rule:#BDC0BA;--ctl:#6F767E;--hover:#E4E6E3;
+--accent:#165E83;--bad:#8C4A3F;--r:6px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;left:-999px}.skip-link:focus{left:12px;top:8px;background:var(--paper);padding:8px 12px;border:1px solid var(--ctl);z-index:9}
+header.site{border-bottom:1px solid var(--rule)}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:20px 0}
+nav .brand{font-weight:650;font-size:17px;letter-spacing:-.2px;color:var(--ink);text-decoration:none}
+nav .links a{margin-left:24px;color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}
+nav .links a:hover,nav .links a[aria-current]{color:var(--ink)}
+nav .links a[aria-current]{border-bottom:1px solid var(--ink)}
+main{display:block}
+main.wide,.wrap.wide{max-width:1200px}td .sub{min-width:240px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+h1{font-size:clamp(34px,6.2vw,56px);line-height:1.04;font-weight:650;letter-spacing:-1.4px;margin:72px 0 20px;max-width:15em}
+h2{font-size:24px;line-height:1.2;font-weight:650;letter-spacing:-.4px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lede{font-size:19px;line-height:1.5;color:var(--mute);max-width:36em;margin-bottom:28px}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+.meta{font-size:13px;color:var(--mute)}
+.btn,button.btn{display:inline-block;font:inherit;font-size:15px;font-weight:550;line-height:1;padding:13px 20px;margin:0 10px 10px 0;background:transparent;
+color:var(--ink);border:1px solid var(--ink);border-radius:var(--r);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{border-color:var(--accent);color:var(--accent)}.btn.primary:hover{background:var(--accent);color:var(--paper)}
+.btn.off{border-color:var(--rule);color:var(--mute);pointer-events:none;background:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);margin:8px 0 0}
+.stat{padding:22px 22px 20px;border-right:1px solid var(--rule)}.stat:last-child{border-right:0}
+.stat .n{display:block;font-size:40px;line-height:1;font-weight:650;letter-spacing:-1px}
+.stat .l{display:block;margin-top:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:left;padding:14px 18px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--rule)}
+th,td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:550;color:var(--mute);white-space:nowrap;background:var(--paper)}
+th[aria-sort]{cursor:pointer}th[aria-sort]:hover{color:var(--ink)}
+tbody tr:hover{background:var(--hover)}
+td.num{text-align:right;white-space:nowrap}th.num{text-align:right}
+.dom{font-size:17px;font-weight:650;letter-spacing:-.2px}
+.sub{display:block;font-size:13px;color:var(--mute);font-weight:400;letter-spacing:0;max-width:34em;margin-top:2px}
+.big{font-size:24px;font-weight:650;letter-spacing:-.5px;line-height:1.1}
+.good{color:var(--accent)}.bad{color:var(--bad)}
+tr.skip{opacity:.55}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--rule);border-radius:99px;color:var(--mute);background:transparent;white-space:nowrap}
+.tag.live{border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{border:1px solid var(--rule);border-radius:var(--r);padding:26px;background:var(--paper)}
+.card .price{font-size:40px;font-weight:650;letter-spacing:-1px;line-height:1.1;margin:6px 0 12px}.price small{font-size:15px;font-weight:400;color:var(--mute);letter-spacing:0}
+.note{border:1px solid var(--rule);border-left:3px solid var(--ctl);background:var(--paper);padding:12px 16px;font-size:14px;color:var(--mute);margin:20px 0;border-radius:var(--r)}
+code,pre{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+code{background:var(--hover);padding:1px 6px;border-radius:4px}
+pre{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:18px;overflow:auto}
+details{border-top:1px solid var(--rule);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:16px}details p{margin:10px 0 0;color:var(--mute);max-width:40em}
+ul.plain{padding-left:20px;margin:0 0 14px}ul.plain li{margin:6px 0}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--mute)}
+input[type=text],input[type=search],input[type=number]{font:inherit;font-size:14px;padding:9px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--ctl);border-radius:var(--r)}
+footer{padding:40px 0 56px;border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
+footer nav,footer .flinks{display:flex;gap:6px 22px;flex-wrap:wrap;padding:0 0 16px}footer a{color:var(--mute)}
+@media(max-width:600px){.wrap{padding:0 18px}h1{margin-top:44px}section{padding:40px 0}.stat{border-right:0;border-bottom:1px solid var(--rule)}.stat:last-child{border-bottom:0}
+nav .links a{margin:0 18px 0 0}th,td{padding:14px 14px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .12s,color .12s}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://domaindelver.com/#org","name":"DomainDelver","url":"https://domaindelver.com/","description":"Yield estimates, break-even math and an outcome ledger for domains, for people and agents."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DomainDelver","item":"https://domaindelver.com/"},{"@type":"ListItem","position":2,"name":"Board","item":"https://domaindelver.com/board.html"}]}</script></head><body><a class=skip-link href="#main">Skip to content</a>
+<header class=site><div class="wrap wide"><nav aria-label=Primary><a class=brand href="/">DomainDelver</a><span class=links><a href="/board.html" aria-current=page>Board</a><a href="/for-agents.html">For Your Agents</a><a href="/methodology.html">Methodology</a><a href="/#pricing">Pricing</a></span></nav></div></header>
+<main id=main class="wrap wide">
+<h1 style="font-size:clamp(30px,5vw,44px);margin-top:56px">Yield Board</h1>
+<p class=lede>10 domains ranked by score. Sample from the 2026-12-15 scan; <a href="/data/board.json">the same rows as JSON</a>.</p>
+<div class=note>Model output, not measured results. Payout and conversion are assumed priors unless you supplied real ones (see Assumed under each domain). Gates are keyword heuristics, not legal clearance. Log outcomes to calibrate.</div><div class=bar><label>Filter <input type=search id=q placeholder="domain"></label>
+<label><input type=checkbox id=hide checked> hide skipped</label>
+<label>Min score <input id=min type=number step=0.25 value=0 style="width:80px"></label></div><div class=tablewrap role=region aria-label='Yield board table' tabindex=0><table id=board><caption>10 domains ranked by score. Click a column to sort.</caption><thead><tr><th scope=col data-k=rank aria-sort=none tabindex=0>#</th><th scope=col data-k=domain aria-sort=none tabindex=0>Domain</th><th scope=col class=num data-k=score aria-sort=none tabindex=0>Score</th><th scope=col data-k=verdict aria-sort=none tabindex=0>Verdict</th><th scope=col class=num data-k=epc_cpc aria-sort=none tabindex=0>EPC/CPC</th><th scope=col class=num data-k=breakeven aria-sort=none tabindex=0>Break-even</th><th scope=col class=num data-k=cost5 aria-sort=none tabindex=0>Cost to 5</th><th scope=col class=num data-k=mid aria-sort=none tabindex=0>Mid / mo</th></tr></thead><tbody id=b><tr><td>1</td><td><span class=dom>TravelingTrailer.com</span> <span class=tag>lead</span><span class=sub>EPC/CPC 5.37x on assumed inputs; break-even $10/conversion; ~$279 to reach 5 clients</span><span class=sub>Assumed: cvr, payout, close, us_share</span></td><td class=num><span class='big good'>3.75</span></td><td>test: strong candidate</td><td class=num>5.37x</td><td class=num>$10</td><td class=num>$279</td><td class=num><span class=big>$4,363</span></td></tr><tr><td>2</td><td><span class=dom>WrappingAuto.com</span> <span class=tag>lead</span><span class=sub>EPC/CPC 2.4x on assumed inputs; break-even $23/conversion; ~$625 to reach 5 clients</span><span class=sub>Assumed: cvr, payout, close, us_share</span></td><td class=num><span class='big '>3.4</span></td><td>test: only with a pre-sold buyer</td><td class=num>2.4x</td><td class=num>$23</td><td class=num>$625</td><td class=num><span class=big>$1,390</span></td></tr><tr><td>3</td><td><span class=dom>FoamPolyurethane.com</span> <span class=tag>b2b</span><span class=sub>EPC/CPC 2.89x on assumed inputs; break-even $24/conversion; ~$475 to reach 5 clients</span><span class=sub>Assumed: cvr, payout, close, us_share</span></td><td class=num><span class='big '>3.3</span></td><td>test: only with a pre-sold buyer</td><td class=num>2.89x</td><td class=num>$24</td><td class=num>$475</td><td class=num><span class=big>$1,885</span></td></tr><tr><td>4</td><td><span class=dom>LeaseAutomobiles.com</span> <span class=tag>lead</span><span class=sub>EPC/CPC 1.35x on assumed inputs; break-even $42/conversion; ~$1,108 to reach 5 clients</span><span class=sub>Assumed: cvr, payout, close, us_share</span></td><td class=num><span class='big bad'>2.75</span></td><td>watch: weak at current inputs</td><td class=num>1.35x</td><td class=num>$42</td><td class=num>$1,108</td><td class=num><span class=big>$343</span></td></tr><tr><td>5</td><td><span class=dom>FlatTireRepairs.com</span> <span class=tag>lead</span><span class=sub>EPC/CPC 1.1x on assumed inputs; break-even $51/conversion; ~$1,367 to reach 5 clients; flags: test_budget</span><span class=sub>Assumed: cvr, payout, close, us_share</span></td><td class=num><span class='big bad'>2.15</span></td><td>watch: weak at current inputs</td><td class=num>1.1x</td><td class=num>$51</td><td class=num>$1,367</td><td class=num><span class=big>$83</span></td></tr><tr><td>6</td><td><span class=dom>BikeRecumbent.com</span> <span class=tag>ecom</span><span class=sub>EPC/CPC 0.26x on assumed inputs; break-even $116/conversion; ~$462 to reach 5 clients</span><span class=sub>Assumed: cvr, aov, commission, us_share</span></td><td class=num><span class='big bad'>2.1</span></td><td>watch: weak at current inputs</td><td class=num>0.26x</td><td class=num>$116</td><td class=num>$462</td><td class=num><span class=big>-$751</span></td></tr><tr><td>7</td><td><span class=dom>TreadmillForHome.com</span> <span class=tag>ecom</span><span class=sub>EPC/CPC 0.48x on assumed inputs; break-even $62/conversion; ~$250 to reach 5 clients</span><span class=sub>Assumed: cvr, aov, commission</span></td><td class=num><span class='big bad'>2.0</span></td><td>watch: weak at current inputs</td><td class=num>0.48x</td><td class=num>$62</td><td class=num>$250</td><td class=num><span class=big>-$422</span></td></tr><tr class=skip><td>8</td><td><span class=dom>WoodFireSauna.com</span> <span class=tag>ecom</span><span class=sub>EPC/CPC 0.14x on assumed inputs; break-even $212/conversion; ~$850 to reach 5 clients</span><span class=sub>Assumed: cvr, aov, commission, us_share</span></td><td class=num><span class='big bad'>1.75</span></td><td>skip: no use is profitable at these inputs</td><td class=num>0.14x</td><td class=num>$212</td><td class=num>$850</td><td class=num><span class=big>-$195</span></td></tr><tr class=skip><td>9</td><td><span class=dom>DogPoopScoop.com</span> <span class=tag>lead</span><span class=sub>test_budget: CPC $3.73 vs max $3.00 ($300 budget / 100 clicks)</span><span class=sub>Assumed: cvr, payout, close, us_share</span></td><td class=num><span class='big bad'>1.75</span></td><td>skip: failed test_budget</td><td class=num>0.97x</td><td class=num>$58</td><td class=num>$1,554</td><td class=num><span class=big>-$45</span></td></tr><tr class=skip><td>10</td><td><span class=dom>GazeboAndPergola.com</span> <span class=tag>ecom</span><span class=sub>EPC/CPC 0.09x on assumed inputs; break-even $325/conversion; ~$1,300 to reach 5 clients</span><span class=sub>Assumed: cvr, aov, commission, us_share</span></td><td class=num><span class='big bad'>1.25</span></td><td>skip: no use is profitable at these inputs</td><td class=num>0.09x</td><td class=num>$325</td><td class=num>$1,300</td><td class=num><span class=big>-$459</span></td></tr></tbody></table></div><script>
+(function(){
+const rows=[{"domain": "TravelingTrailer.com", "type": "lead", "score": 3.75, "verdict": "test: strong candidate", "skip": false, "epc_cpc": 5.37, "breakeven": 10.47, "cost5": 279, "cpc": 0.67, "low": 709.4, "mid": 4363.13, "high": 10842.5, "why": "EPC/CPC 5.37x on assumed inputs; break-even $10/conversion; ~$279 to reach 5 clients", "assumed": "cvr, payout, close, us_share", "rank": 1}, {"domain": "WrappingAuto.com", "type": "lead", "score": 3.4, "verdict": "test: only with a pre-sold buyer", "skip": false, "epc_cpc": 2.4, "breakeven": 23.44, "cost5": 625, "cpc": 1.5, "low": -242.0, "mid": 1390.0, "high": 4284.12, "why": "EPC/CPC 2.4x on assumed inputs; break-even $23/conversion; ~$625 to reach 5 clients", "assumed": "cvr, payout, close, us_share", "rank": 2}, {"domain": "FoamPolyurethane.com", "type": "b2b", "score": 3.3, "verdict": "test: only with a pre-sold buyer", "skip": false, "epc_cpc": 2.89, "breakeven": 23.75, "cost5": 475, "cpc": 0.95, "low": -83.68, "mid": 1884.74, "high": 5375.45, "why": "EPC/CPC 2.89x on assumed inputs; break-even $24/conversion; ~$475 to reach 5 clients", "assumed": "cvr, payout, close, us_share", "rank": 3}, {"domain": "LeaseAutomobiles.com", "type": "lead", "score": 2.75, "verdict": "watch: weak at current inputs", "skip": false, "epc_cpc": 1.35, "breakeven": 41.56, "cost5": 1108, "cpc": 2.66, "low": -576.92, "mid": 343.38, "high": 1975.4, "why": "EPC/CPC 1.35x on assumed inputs; break-even $42/conversion; ~$1,108 to reach 5 clients", "assumed": "cvr, payout, close, us_share", "rank": 4}, {"domain": "FlatTireRepairs.com", "type": "lead", "score": 2.15, "verdict": "watch: weak at current inputs", "skip": false, "epc_cpc": 1.1, "breakeven": 51.25, "cost5": 1367, "cpc": 3.28, "low": -658.78, "mid": 82.93, "high": 1140.56, "why": "EPC/CPC 1.1x on assumed inputs; break-even $51/conversion; ~$1,367 to reach 5 clients; flags: test_budget", "assumed": "cvr, payout, close, us_share", "rank": 5}, {"domain": "BikeRecumbent.com", "type": "ecom", "score": 2.1, "verdict": "watch: weak at current inputs", "skip": false, "epc_cpc": 0.26, "breakeven": 115.62, "cost5": 462, "cpc": 0.74, "low": -926.97, "mid": -750.54, "high": -437.66, "why": "EPC/CPC 0.26x on assumed inputs; break-even $116/conversion; ~$462 to reach 5 clients", "assumed": "cvr, aov, commission, us_share", "rank": 6}, {"domain": "TreadmillForHome.com", "type": "ecom", "score": 2.0, "verdict": "watch: weak at current inputs", "skip": false, "epc_cpc": 0.48, "breakeven": 62.5, "cost5": 250, "cpc": 0.4, "low": -847.94, "mid": -421.84, "high": 29.6, "why": "EPC/CPC 0.48x on assumed inputs; break-even $62/conversion; ~$250 to reach 5 clients", "assumed": "cvr, aov, commission", "rank": 7}, {"domain": "WoodFireSauna.com", "type": "ecom", "score": 1.75, "verdict": "skip: no use is profitable at these inputs", "skip": true, "epc_cpc": 0.14, "breakeven": 212.5, "cost5": 850, "cpc": 1.36, "low": -267.11, "mid": -195.01, "high": -136.09, "why": "EPC/CPC 0.14x on assumed inputs; break-even $212/conversion; ~$850 to reach 5 clients", "assumed": "cvr, aov, commission, us_share", "rank": 8}, {"domain": "DogPoopScoop.com", "type": "lead", "score": 1.75, "verdict": "skip: failed test_budget", "skip": true, "epc_cpc": 0.97, "breakeven": 58.28, "cost5": 1554, "cpc": 3.73, "low": -701.15, "mid": -44.85, "high": 1119.0, "why": "test_budget: CPC $3.73 vs max $3.00 ($300 budget / 100 clicks)", "assumed": "cvr, payout, close, us_share", "rank": 9}, {"domain": "GazeboAndPergola.com", "type": "ecom", "score": 1.25, "verdict": "skip: no use is profitable at these inputs", "skip": true, "epc_cpc": 0.09, "breakeven": 325.0, "cost5": 1300, "cpc": 2.08, "low": -609.51, "mid": -458.59, "high": -344.54, "why": "EPC/CPC 0.09x on assumed inputs; break-even $325/conversion; ~$1,300 to reach 5 clients", "assumed": "cvr, aov, commission, us_share", "rank": 10}];let sk="rank",dir=1;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls=s=>s>=3.5?"good":s>=3?"":"bad";
 function render(){
  const q=document.getElementById("q").value.toLowerCase(),hide=document.getElementById("hide").checked,mn=+document.getElementById("min").value||0;
  const r=rows.filter(x=>(!hide||!x.skip)&&x.score>=mn&&x.domain.toLowerCase().includes(q))
   .sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*dir);
- const b=document.getElementById("b");b.textContent="";
- r.forEach(x=>{const tr=document.createElement("tr");if(x.skip)tr.className="skip";
-  cols.forEach(([k])=>{const td=document.createElement("td");let v=x[k];
-   if(k==="score"){td.className="score "+cls(v)}
-   if(k==="why"||k==="assumed")td.className="why";
-   if(k==="breakeven")v="$"+v.toFixed(0);if(k==="cost5")v="$"+Number(v).toLocaleString();if(k==="mid")v=(v<0?"-$":"$")+Math.abs(v).toFixed(0);
-   td.textContent=v;tr.appendChild(td)});b.appendChild(tr)});
+ document.getElementById("b").innerHTML=r.map(x=>{const mid=(x.mid<0?"-$":"$")+Math.abs(x.mid).toLocaleString(undefined,{maximumFractionDigits:0});
+  return "<tr"+(x.skip?" class=skip":"")+"><td>"+x.rank+"</td><td><span class=dom>"+esc(x.domain)+"</span> <span class=tag>"+esc(x.type)+"</span>"+
+  "<span class=sub>"+esc(x.why)+"</span><span class=sub>Assumed: "+esc(x.assumed)+"</span></td>"+
+  "<td class=num><span class='big "+cls(x.score)+"'>"+x.score+"</span></td><td>"+esc(x.verdict)+"</td><td class=num>"+x.epc_cpc+"x</td>"+
+  "<td class=num>$"+Math.round(x.breakeven).toLocaleString()+"</td><td class=num>$"+Number(x.cost5).toLocaleString()+"</td><td class=num><span class=big>"+mid+"</span></td></tr>"}).join("");
+ document.querySelectorAll("#board th").forEach(t=>t.setAttribute("aria-sort",t.dataset.k===sk?(dir>0?"ascending":"descending"):"none"));
 }
-render();
+function sortBy(k){dir=(sk===k)?-dir:1;sk=k;render()}
+document.querySelectorAll("#board th").forEach(t=>{t.onclick=()=>sortBy(t.dataset.k);t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sortBy(t.dataset.k)}}});
+["q","hide","min"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+})();
 </script>
+</main><footer><div class=wrap><div class=flinks><a href="/">Home</a><a href="/board.html">Board</a><a href="/for-agents.html">For Your Agents</a><a href="/methodology.html">Methodology</a><a href="/llms.txt">llms.txt</a><a href="/data/board.json">Data (JSON)</a></div><p>Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card&#x27;s provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.</p><p>DomainDelver is independent and not affiliated with ExpiredDomains.net, CatchDoms, DataForSEO or NameBio. Last updated 2026-12-15.</p></div></footer></body></html>

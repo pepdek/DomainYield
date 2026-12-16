@@ -75,7 +75,7 @@ def test_board_ranks_and_hides_skips(tmp_path):
     out = tmp_path / "b.html"
     assert main(["sample_drops.tsv", "-o", str(out)]) == 0
     page = out.read_text()
-    rows = json.loads(re.search(r"const rows = (.*?);\nconst cols", page, re.S).group(1))
+    rows = json.loads(re.search(r"const rows=(.*?);let sk=", page, re.S).group(1))
     assert len(rows) == 8
     skipped = {r["domain"] for r in rows if r["skip"]}
     assert {"CarTitlesLoans.com", "TeslaDealerSeattle.com"} <= skipped
@@ -87,10 +87,11 @@ def test_board_ranks_and_hides_skips(tmp_path):
 
 
 def test_site_outputs(tmp_path):
-    import json, subprocess, sys, pathlib, jsonschema
+    import json, os, re, subprocess, sys, pathlib, jsonschema
     root = pathlib.Path(__file__).parent.parent
-    subprocess.run([sys.executable, "build_site.py"], cwd=root, check=True, capture_output=True)
-    site = root / "site"
+    env = dict(os.environ, OUT_DIR=str(tmp_path), BASE_URL="https://example.test")
+    subprocess.run([sys.executable, "build_site.py"], cwd=root, check=True, capture_output=True, env=env)
+    site = tmp_path
     board = json.loads((site / "data/board.json").read_text())
     schema = json.loads((site / "data/board.schema.json").read_text())
     jsonschema.validate(board, schema)
@@ -98,10 +99,40 @@ def test_site_outputs(tmp_path):
     cards = json.loads((site / "data/cards.json").read_text())["cards"]
     assert all(c["provenance"]["assumptions"] is not None for c in cards)
     llms = (site / "llms.txt").read_text()
-    assert llms.startswith("# DomainDelver") and "\n> " in llms and "/data/board.json" in llms
+    assert llms.startswith("# DomainDelver") and "\n> " in llms and "https://example.test/data/board.json" in llms
     agents = (site / "for-agents.html").read_text()
     assert "not live yet" in agents and "/llms.txt" in agents
     idx = (site / "index.html").read_text()
-    assert "mailto:" not in idx and "@" not in idx.replace("@media", "")
+    assert "mailto:" not in idx and not re.search(r"[\w.]+@[\w.]+\.\w+", idx)
     assert "id=buy-board" in idx and (site / "config.js").exists()
-    assert (site / "robots.txt").exists() and (site / "sitemap.xml").exists()
+    assert "netlify.app" not in "".join(p.read_text() for p in site.glob("*.html")) + (site / "llms.txt").read_text()
+
+
+def test_site_seo(tmp_path):
+    import json, os, re, subprocess, sys, pathlib
+    root = pathlib.Path(__file__).parent.parent
+    env = dict(os.environ, OUT_DIR=str(tmp_path), BASE_URL="https://example.test")
+    subprocess.run([sys.executable, "build_site.py"], cwd=root, check=True, capture_output=True, env=env)
+    pages = ["index.html", "board.html", "for-agents.html", "methodology.html", "404.html"]
+    titles = set()
+    for name in pages:
+        h = (tmp_path / name).read_text()
+        assert len(re.findall(r"<h1[ >]", h)) == 1, name
+        t = re.search(r"<title>(.*?)</title>", h).group(1)
+        d = re.search(r'name=description content="(.*?)"', h).group(1)
+        assert 10 < len(t) <= 60 and 50 < len(d) <= 160, (name, len(t), len(d))
+        titles.add(t)
+        assert re.search(r'rel=canonical href="https://example\.test/', h) and "<main" in h and "<html lang=en" in h
+        assert "og:image" in h and "width=device-width" in h
+        for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h):
+            json.loads(blob)
+    assert len(titles) == len(pages)
+    # board rows are in the HTML, not only in JS, so crawlers that do not run JavaScript see them
+    assert "WrappingAuto.com" in (tmp_path / "board.html").read_text().split("<script>")[0]
+    robots = (tmp_path / "robots.txt").read_text()
+    for bot in ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "PerplexityBot", "Googlebot"]:
+        assert f"User-agent: {bot}\nAllow: /" in robots
+    assert "Sitemap: https://example.test/sitemap.xml" in robots
+    for loc in re.findall(r"<loc>https://example\.test(.*?)</loc>", (tmp_path / "sitemap.xml").read_text()):
+        assert (tmp_path / ("index.html" if loc == "/" else loc.lstrip("/"))).exists(), loc
+    assert (tmp_path / "og.png").exists() and (tmp_path / "404.html").exists()

@@ -1,50 +1,120 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>DomainDelver: know what a domain earns before you buy it</title><meta name=description content="Yield estimates, break-even math and an outcome ledger for every domain. For people and agents.">
+<title>DomainDelver: know what a domain earns before you buy</title><meta name=description content="Yield estimates, break-even payout and an outcome ledger for every domain. Data and MCP tools for people and agents."><meta name=robots content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name=theme-color content="#EEEFED"><link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23EEEFED'/%3E%3Cpath d='M9 7h7a9 9 0 0 1 0 18H9z' fill='none' stroke='%23165E83' stroke-width='3'/%3E%3C/svg%3E">
 <link rel=canonical href="https://domaindelver.com/">
 <link rel=alternate type="application/json" href="https://domaindelver.com/data/board.json" title="Yield board (JSON)">
 <link rel=alternate type="text/plain" href="https://domaindelver.com/llms.txt" title="llms.txt">
-<meta property=og:title content="DomainDelver: know what a domain earns before you buy it"><meta property=og:description content="Yield estimates, break-even math and an outcome ledger for every domain. For people and agents.">
+<meta property=og:type content=website><meta property=og:site_name content="DomainDelver"><meta property=og:url content="https://domaindelver.com/">
+<meta property=og:title content="DomainDelver: know what a domain earns before you buy"><meta property=og:description content="Yield estimates, break-even payout and an outcome ledger for every domain. Data and MCP tools for people and agents.">
+<meta property=og:image content="https://domaindelver.com/og.png"><meta property=og:image:width content=1200><meta property=og:image:height content=630>
+<meta name=twitter:card content=summary_large_image><meta name=twitter:title content="DomainDelver: know what a domain earns before you buy"><meta name=twitter:description content="Yield estimates, break-even payout and an outcome ledger for every domain. Data and MCP tools for people and agents.">
 <style>
-:root{--ink:#111;--paper:#fff;--accent:#0a7d4f;--mute:#666;--line:#e4e4e4;--soft:#f6f5f1}
-*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper)}
-a{color:var(--accent)}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
-nav b{font-size:18px;letter-spacing:-.2px}nav a{margin-left:14px;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:15px}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:56px 0 14px;letter-spacing:-1px}
-h2{font-size:26px;margin:0 0 10px;letter-spacing:-.4px}section{padding:44px 0;border-top:1px solid var(--line)}
-.sub{font-size:20px;color:var(--mute);max-width:620px}.btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 22px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:18px}
-.btn.off{background:#bbb;pointer-events:none}
-table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--soft)}
-.chip{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}.chip.live{background:#e6f4ec;border-color:#b9dcc9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{border:1px solid var(--line);border-radius:10px;padding:18px}
-.card h3{margin:0 0 6px}.price{font-size:32px;font-weight:700}.note{background:#fff7e0;border-left:4px solid #c68a00;padding:10px 14px;font-size:14px;margin:20px 0}
-code,pre{font:14px ui-monospace,Menlo,monospace;background:var(--soft)}pre{padding:14px;overflow:auto;border-radius:8px}code{padding:1px 5px;border-radius:4px}
-footer{padding:36px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-</style></head><body><div class=wrap>
-<nav><b><a href="/" style="margin:0">DomainDelver</a></b><span><a href="/board.html">Board</a><a href="/for-agents.html">For Your Agents</a><a href="/#pricing">Pricing</a></span></nav>
-<h1>Know what a domain earns before you buy it.</h1>
-<p class=sub>Yield estimates, break-even payout and a ledger of real outcomes, for every domain. Built for people and for agents.</p>
-<a class=btn href="#pricing">Get the Board</a> &nbsp; <a href="/for-agents.html">For your agents &rarr;</a>
+:root{--bg:#EEEFED;--paper:#F8F9F7;--ink:#23262A;--mute:#5B6068;--rule:#BDC0BA;--ctl:#6F767E;--hover:#E4E6E3;
+--accent:#165E83;--bad:#8C4A3F;--r:6px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;left:-999px}.skip-link:focus{left:12px;top:8px;background:var(--paper);padding:8px 12px;border:1px solid var(--ctl);z-index:9}
+header.site{border-bottom:1px solid var(--rule)}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:20px 0}
+nav .brand{font-weight:650;font-size:17px;letter-spacing:-.2px;color:var(--ink);text-decoration:none}
+nav .links a{margin-left:24px;color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}
+nav .links a:hover,nav .links a[aria-current]{color:var(--ink)}
+nav .links a[aria-current]{border-bottom:1px solid var(--ink)}
+main{display:block}
+main.wide,.wrap.wide{max-width:1200px}td .sub{min-width:240px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+h1{font-size:clamp(34px,6.2vw,56px);line-height:1.04;font-weight:650;letter-spacing:-1.4px;margin:72px 0 20px;max-width:15em}
+h2{font-size:24px;line-height:1.2;font-weight:650;letter-spacing:-.4px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lede{font-size:19px;line-height:1.5;color:var(--mute);max-width:36em;margin-bottom:28px}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+.meta{font-size:13px;color:var(--mute)}
+.btn,button.btn{display:inline-block;font:inherit;font-size:15px;font-weight:550;line-height:1;padding:13px 20px;margin:0 10px 10px 0;background:transparent;
+color:var(--ink);border:1px solid var(--ink);border-radius:var(--r);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{border-color:var(--accent);color:var(--accent)}.btn.primary:hover{background:var(--accent);color:var(--paper)}
+.btn.off{border-color:var(--rule);color:var(--mute);pointer-events:none;background:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);margin:8px 0 0}
+.stat{padding:22px 22px 20px;border-right:1px solid var(--rule)}.stat:last-child{border-right:0}
+.stat .n{display:block;font-size:40px;line-height:1;font-weight:650;letter-spacing:-1px}
+.stat .l{display:block;margin-top:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:left;padding:14px 18px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--rule)}
+th,td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:550;color:var(--mute);white-space:nowrap;background:var(--paper)}
+th[aria-sort]{cursor:pointer}th[aria-sort]:hover{color:var(--ink)}
+tbody tr:hover{background:var(--hover)}
+td.num{text-align:right;white-space:nowrap}th.num{text-align:right}
+.dom{font-size:17px;font-weight:650;letter-spacing:-.2px}
+.sub{display:block;font-size:13px;color:var(--mute);font-weight:400;letter-spacing:0;max-width:34em;margin-top:2px}
+.big{font-size:24px;font-weight:650;letter-spacing:-.5px;line-height:1.1}
+.good{color:var(--accent)}.bad{color:var(--bad)}
+tr.skip{opacity:.55}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border:1px solid var(--rule);border-radius:99px;color:var(--mute);background:transparent;white-space:nowrap}
+.tag.live{border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{border:1px solid var(--rule);border-radius:var(--r);padding:26px;background:var(--paper)}
+.card .price{font-size:40px;font-weight:650;letter-spacing:-1px;line-height:1.1;margin:6px 0 12px}.price small{font-size:15px;font-weight:400;color:var(--mute);letter-spacing:0}
+.note{border:1px solid var(--rule);border-left:3px solid var(--ctl);background:var(--paper);padding:12px 16px;font-size:14px;color:var(--mute);margin:20px 0;border-radius:var(--r)}
+code,pre{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+code{background:var(--hover);padding:1px 6px;border-radius:4px}
+pre{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:18px;overflow:auto}
+details{border-top:1px solid var(--rule);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:16px}details p{margin:10px 0 0;color:var(--mute);max-width:40em}
+ul.plain{padding-left:20px;margin:0 0 14px}ul.plain li{margin:6px 0}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--mute)}
+input[type=text],input[type=search],input[type=number]{font:inherit;font-size:14px;padding:9px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--ctl);border-radius:var(--r)}
+footer{padding:40px 0 56px;border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
+footer nav,footer .flinks{display:flex;gap:6px 22px;flex-wrap:wrap;padding:0 0 16px}footer a{color:var(--mute)}
+@media(max-width:600px){.wrap{padding:0 18px}h1{margin-top:44px}section{padding:40px 0}.stat{border-right:0;border-bottom:1px solid var(--rule)}.stat:last-child{border-bottom:0}
+nav .links a{margin:0 18px 0 0}th,td{padding:14px 14px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .12s,color .12s}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://domaindelver.com/#org","name":"DomainDelver","url":"https://domaindelver.com/","description":"Yield estimates, break-even math and an outcome ledger for domains, for people and agents."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://domaindelver.com/#site","name":"DomainDelver","url":"https://domaindelver.com/","publisher":{"@id":"https://domaindelver.com/#org"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is domain yield intelligence?","acceptedAnswer":{"@type":"Answer","text":"It is estimating what a domain can earn before you buy it: lead rental, affiliate, parking or a flip, with the break-even payout and a ledger of real results that calibrates the estimates over time."}},{"@type":"Question","name":"Is the data live?","acceptedAnswer":{"@type":"Answer","text":"No. The public data is a sample of 10 names from one scan on 2026-12-15. Live drop, backlink and keyword feeds are next."}},{"@type":"Question","name":"Where do the dollar figures come from?","acceptedAnswer":{"@type":"Answer","text":"They are modeled from assumed payout, conversion rate and US share of search volume. Every row lists the assumptions it used. Logged outcomes replace the assumptions as they accumulate."}},{"@type":"Question","name":"Does DomainDelver tell me what to buy?","acceptedAnswer":{"@type":"Answer","text":"No. Scores and verdicts are model output. Gates are keyword heuristics, not trademark or legal clearance. Check availability and trademarks yourself."}},{"@type":"Question","name":"Can an agent use it?","acceptedAnswer":{"@type":"Answer","text":"Yes. The data is static JSON with a schema, and an MCP server runs locally over stdio. A hosted endpoint is not live yet. See For Your Agents."}}]}</script></head><body><a class=skip-link href="#main">Skip to content</a>
+<header class=site><div class="wrap"><nav aria-label=Primary><a class=brand href="/">DomainDelver</a><span class=links><a href="/board.html">Board</a><a href="/for-agents.html">For Your Agents</a><a href="/methodology.html">Methodology</a><a href="/#pricing">Pricing</a></span></nav></div></header>
+<main id=main class="wrap">
+<p class=eyebrow style="margin-top:72px">Domain yield intelligence</p>
+<h1 style="margin-top:0">Know what a domain earns before you buy it.</h1>
+<p class=lede>DomainDelver gives every domain a score, the payout per lead it needs to hit a 25% return, and a ledger of real outcomes. Built for people and for agents.</p>
+<a class="btn primary" href="#pricing">Get the Board</a><a class=btn href="/for-agents.html">For your agents</a>
 
-<section><h2>Sample: the top 5 of 10 names</h2>
-<p>Each name gets a score, the payout per lead it needs to hit a 25% return, and the ad spend modeled to reach 5 clients.</p>
-<div style="overflow:auto"><table><tr><th>Domain</th><th>Score /5</th><th>EPC/CPC</th><th>Break-even $/lead</th><th>Cost to 5 clients</th><th>Verdict</th></tr><tr><td>TravelingTrailer.com</td><td>3.75</td><td>5.37x</td><td>$10</td><td>$279</td><td>test: strong candidate</td></tr><tr><td>WrappingAuto.com</td><td>3.4</td><td>2.4x</td><td>$23</td><td>$625</td><td>test: only with a pre-sold buyer</td></tr><tr><td>FoamPolyurethane.com</td><td>3.3</td><td>2.89x</td><td>$24</td><td>$475</td><td>test: only with a pre-sold buyer</td></tr><tr><td>LeaseAutomobiles.com</td><td>2.75</td><td>1.35x</td><td>$42</td><td>$1,108</td><td>watch: weak at current inputs</td></tr><tr><td>FlatTireRepairs.com</td><td>2.15</td><td>1.1x</td><td>$51</td><td>$1,367</td><td>watch: weak at current inputs</td></tr></table></div>
+<section aria-labelledby=sample><h2 id=sample>Sample: top 5 of 10 names</h2>
+<p class=meta>Scan of 2026-12-15. Modeled, not measured.</p>
+<div class=stats>
+<div class=stat><span class=n>10</span><span class=l>Names scored</span></div>
+<div class=stat><span class=n>7</span><span class=l>Pass the gates</span></div>
+<div class=stat><span class=n>3.75</span><span class=l>Top score of 5</span></div>
+<div class=stat><span class=n>5.37x</span><span class=l>Best EPC/CPC</span></div></div>
+<p style="height:20px;margin:0"></p>
+<div class=tablewrap role=region aria-label="Top sample names" tabindex=0><table>
+<caption>EPC/CPC of 1.25x or more clears the 25% return gate.</caption>
+<thead><tr><th scope=col>Domain</th><th scope=col class=num>Score</th><th scope=col class=num>EPC/CPC</th><th scope=col class=num>Break-even per lead</th><th scope=col class=num>Cost to 5 clients</th></tr></thead>
+<tbody><tr><td><span class=dom>TravelingTrailer.com</span><span class=sub>test: strong candidate</span></td><td class=num><span class='big good'>3.75</span></td><td class=num>5.37x</td><td class=num>$10</td><td class=num>$279</td></tr><tr><td><span class=dom>WrappingAuto.com</span><span class=sub>test: only with a pre-sold buyer</span></td><td class=num><span class='big '>3.4</span></td><td class=num>2.4x</td><td class=num>$23</td><td class=num>$625</td></tr><tr><td><span class=dom>FoamPolyurethane.com</span><span class=sub>test: only with a pre-sold buyer</span></td><td class=num><span class='big '>3.3</span></td><td class=num>2.89x</td><td class=num>$24</td><td class=num>$475</td></tr><tr><td><span class=dom>LeaseAutomobiles.com</span><span class=sub>watch: weak at current inputs</span></td><td class=num><span class='big '>2.75</span></td><td class=num>1.35x</td><td class=num>$42</td><td class=num>$1,108</td></tr><tr><td><span class=dom>FlatTireRepairs.com</span><span class=sub>watch: weak at current inputs</span></td><td class=num><span class='big '>2.15</span></td><td class=num>1.1x</td><td class=num>$51</td><td class=num>$1,367</td></tr></tbody></table></div>
 <div class=note>Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card&#x27;s provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.</div>
-<p><a href="/board.html">Open the full sortable board</a> &middot; <a href="/data/board.json">data (JSON)</a></p></section>
+<p><a href="/board.html">Open the full sortable board</a> &middot; <a href="/data/board.json">Data (JSON)</a> &middot; <a href="/methodology.html">How scores work</a></p></section>
 
-<section><h2>What works today</h2>
-<div style="overflow:auto"><table><tr><th>Stage</th><th>What it does</th><th>Status</th><th>Tool</th></tr><tr><td><b>find</b></td><td>Paste or import an ExpiredDomains-style list</td><td><span class='chip live'>live</span></td><td><code>import_drop_list</code></td></tr><tr><td><b>score</b></td><td>Hard gates plus a 0-5 rubric</td><td><span class='chip live'>live</span></td><td><code>score_batch</code></td></tr><tr><td><b>estimate yield</b></td><td>Low/mid/high per use, with assumptions listed</td><td><span class='chip live'>live</span></td><td><code>yield_card_for</code></td></tr><tr><td><b>backorder</b></td><td>Place the order at your registrar</td><td><span class='chip '>not built</span></td><td><code>stub only</code></td></tr><tr><td><b>deploy</b></td><td>Static landing page generator; no hosting automation</td><td><span class='chip '>partial</span></td><td><code>generate_landing_page</code></td></tr><tr><td><b>log outcomes</b></td><td>Spend, clicks, conversions, revenue per domain</td><td><span class='chip live'>live</span></td><td><code>log_outcome</code></td></tr></table></div>
-<p>Live drop, backlink and keyword feeds are next. Today you supply CPC, volume and COMP from your own list.</p></section>
+<section aria-labelledby=works><h2 id=works>What works today</h2>
+<div class=tablewrap role=region aria-label="Feature status" tabindex=0><table>
+<thead><tr><th scope=col>Stage</th><th scope=col>What it does</th><th scope=col>Status</th><th scope=col>Tool</th></tr></thead><tbody><tr><td><span class=dom style='font-size:16px'>Find</span></td><td>Paste or import an ExpiredDomains-style list</td><td><span class='tag live'>live</span></td><td><code>import_drop_list</code></td></tr><tr><td><span class=dom style='font-size:16px'>Score</span></td><td>Hard gates plus a 0-5 rubric</td><td><span class='tag live'>live</span></td><td><code>score_batch</code></td></tr><tr><td><span class=dom style='font-size:16px'>Estimate yield</span></td><td>Low, mid and high per use, with assumptions listed</td><td><span class='tag live'>live</span></td><td><code>yield_card_for</code></td></tr><tr><td><span class=dom style='font-size:16px'>Backorder</span></td><td>Place the order at your registrar</td><td><span class='tag '>not built</span></td><td><code>stub only</code></td></tr><tr><td><span class=dom style='font-size:16px'>Deploy</span></td><td>Static landing page generator; no hosting automation</td><td><span class='tag '>partial</span></td><td><code>generate_landing_page</code></td></tr><tr><td><span class=dom style='font-size:16px'>Log outcomes</span></td><td>Spend, clicks, conversions, revenue per domain</td><td><span class='tag live'>live</span></td><td><code>log_outcome</code></td></tr></tbody></table></div>
+<p style="margin-top:16px">Live drop, backlink and keyword feeds are next. Today you supply CPC, volume and COMP from your own list.</p></section>
 
-<section id=pricing><h2>Pricing</h2><p>Launch pricing, subject to change. No free plan beyond the sample above.</p>
+<section id=pricing aria-labelledby=price-h><h2 id=price-h>Pricing</h2><p class=meta>Launch pricing, subject to change. No free plan beyond the sample above.</p>
 <div class=grid>
 <div class=card><h3>Preview</h3><div class=price>$0</div><p>The sample board and JSON you see here.</p></div>
-<div class=card><h3>Board</h3><div class=price>$39<small>/mo</small></div><p>Full ranked board, filters, saved alerts, CSV/JSON export.</p><a class=btn id=buy-board href="#">Join the Board</a></div>
-<div class=card><h3>Agents</h3><div class=price>$49</div><p>1,000 API/MCP calls. Credits, no seat fee.</p><a class=btn id=buy-agents href="#">Get credits</a></div>
+<div class=card><h3>Board</h3><div class=price>$39<small> /mo</small></div><p>Full ranked board, filters, saved alerts, CSV and JSON export.</p><a class="btn primary off" id=buy-board href="#pricing">Opens soon</a></div>
+<div class=card><h3>Agents</h3><div class=price>$49<small> /1,000 calls</small></div><p>API and MCP credits. No seat fee.</p><a class="btn primary off" id=buy-agents href="#pricing">Opens soon</a></div>
 </div>
-<p style="color:var(--mute);font-size:14px">Checkout is run by Lemon Squeezy. Paid tiers open when the store is connected; until then the buttons stay off rather than going nowhere.</p></section>
-<footer><p>Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card&#x27;s provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.</p><p>DomainDelver is independent and not affiliated with ExpiredDomains.net, CatchDoms, DataForSEO or NameBio.</p></footer>
-</div><script src="/config.js"></script><script>
-(function(){var c=window.DELVER_CHECKOUT||{};[["buy-board","board"],["buy-agents","agents"]].forEach(function(p){
-var a=document.getElementById(p[0]);if(!a)return;if(c[p[1]]){a.href=c[p[1]]}else{a.className+=" off";a.textContent="Opens soon"}})})();
+<p class=meta style="margin-top:16px">Checkout is run by Lemon Squeezy. Paid tiers open when the store is connected; until then the buttons stay off rather than going nowhere.</p></section>
+
+<section aria-labelledby=faq-h><h2 id=faq-h>Questions</h2><details><summary>What is domain yield intelligence?</summary><p>It is estimating what a domain can earn before you buy it: lead rental, affiliate, parking or a flip, with the break-even payout and a ledger of real results that calibrates the estimates over time.</p></details><details><summary>Is the data live?</summary><p>No. The public data is a sample of 10 names from one scan on 2026-12-15. Live drop, backlink and keyword feeds are next.</p></details><details><summary>Where do the dollar figures come from?</summary><p>They are modeled from assumed payout, conversion rate and US share of search volume. Every row lists the assumptions it used. Logged outcomes replace the assumptions as they accumulate.</p></details><details><summary>Does DomainDelver tell me what to buy?</summary><p>No. Scores and verdicts are model output. Gates are keyword heuristics, not trademark or legal clearance. Check availability and trademarks yourself.</p></details><details><summary>Can an agent use it?</summary><p>Yes. The data is static JSON with a schema, and an MCP server runs locally over stdio. A hosted endpoint is not live yet. See For Your Agents.</p></details></section>
+</main><footer><div class=wrap><div class=flinks><a href="/">Home</a><a href="/board.html">Board</a><a href="/for-agents.html">For Your Agents</a><a href="/methodology.html">Methodology</a><a href="/llms.txt">llms.txt</a><a href="/data/board.json">Data (JSON)</a></div><p>Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card&#x27;s provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.</p><p>DomainDelver is independent and not affiliated with ExpiredDomains.net, CatchDoms, DataForSEO or NameBio. Last updated 2026-12-15.</p></div></footer><script src="/config.js"></script><script>
+(function(){var c=window.DELVER_CHECKOUT||{};[["buy-board","board","Join the Board"],["buy-agents","agents","Get credits"]].forEach(function(p){
+var a=document.getElementById(p[0]);if(a&&c[p[1]]){a.href=c[p[1]];a.className=a.className.replace(" off","");a.textContent=p[2]}})})();
 </script></body></html>
