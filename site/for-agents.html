@@ -66,6 +66,7 @@ tr.skip{opacity:.55}
 .note{border:1px solid var(--rule);border-left:3px solid var(--ctl);background:var(--paper);padding:12px 16px;font-size:14px;color:var(--mute);margin:20px 0;border-radius:var(--r)}
 code,pre{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace}
 code{background:var(--hover);padding:1px 6px;border-radius:4px}
+pre#agent-prompt{white-space:pre-wrap;overflow-wrap:anywhere}
 pre{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:18px;overflow:auto}
 details{border-top:1px solid var(--rule);padding:16px 0}details:last-of-type{border-bottom:1px solid var(--rule)}
 summary{cursor:pointer;font-weight:600;font-size:16px}details p{margin:10px 0 0;color:var(--mute);max-width:40em}
@@ -106,6 +107,34 @@ nav .links a{margin:0 18px 0 0}th,td{padding:14px 14px}}
 <li>Do not present <code>verdict</code> as advice to buy. Gates are keyword heuristics, not legal clearance.</li>
 <li>Check availability and trademarks yourself before spending money.</li></ul></section>
 
+<section aria-labelledby=prompt><h2 id=prompt>Starter prompt for your agent</h2>
+<p>Paste this into any agent that can fetch URLs. It works today with the static files above. Also available as <a href="/agent-prompt.txt">plain text</a>.</p>
+<button class=btn type=button id=copy-prompt>Copy prompt</button><span class=meta id=copy-msg role=status></span>
+<pre id=agent-prompt>You are helping me evaluate domain names using DomainDelver (https://domaindelver.com). Follow these steps.
+
+DATA (static JSON, no key, CORS open; updated 2026-12-15):
+- Board rows: https://domaindelver.com/data/board.json
+- Full cards: https://domaindelver.com/data/cards.json
+- JSON Schema: https://domaindelver.com/data/board.schema.json
+- Formulas and assumptions: https://domaindelver.com/methodology.html
+The data is a SAMPLE of 10 names from one scan on 2026-12-15, not a live feed. Every dollar figure is modeled, not measured.
+
+STEPS
+1. Fetch board.json. Validate it against board.schema.json if you can. If a fetch fails, say so and stop; do not invent rows.
+2. Take rows where skip is false. Rank by score (0-5). Show for each: domain, score, epc_cpc, breakeven, cost5, verdict.
+3. For every row you present, state its &quot;assumed&quot; list (the inputs that were guessed, such as payout, cvr, close, us_share). Never drop it.
+4. Ask me for my real payout per lead (or order value and commission) and my real CPC. Recompute: EPC = payout x conversion rate; I need EPC &gt;= 1.25 x CPC for a 25% return; break-even payout = 1.25 x CPC / conversion rate. Show the math.
+5. Recommend at most 3 names to TEST (a small paid-traffic test, about $300), not to buy outright. Say what result would make me kill the test and what would make me scale it.
+6. Before I spend money, tell me to check: the domain is still available, trademark clearance, and that the offer I plan to send traffic to is approved.
+
+RULES
+- Verdicts and scores are model output, not advice to buy. Gates are keyword heuristics, not legal clearance.
+- A high score that rests on an assumed payout is a prior artifact. Say so when the assumed list includes payout.
+- Do not claim a hosted MCP endpoint exists. It is not live yet; an MCP server runs locally over stdio only.
+- Do not present estimates as guaranteed earnings. Do not give investment advice.
+- Report outcomes honestly. If I log real results later, they replace the assumptions.
+</pre></section>
+
 <section aria-labelledby=mcp><h2 id=mcp>MCP tools</h2>
 <p>The server runs locally over stdio today. A hosted remote endpoint is <b>not live yet</b>; this page will say so when it is.</p>
 <div class=tablewrap role=region aria-label="MCP tools" tabindex=0><table><thead><tr><th scope=col>Tool</th><th scope=col>Stage</th><th scope=col>Status</th></tr></thead><tbody>
@@ -115,4 +144,7 @@ nav .links a{margin:0 18px 0 0}th,td{padding:14px 14px}}
 <tr><td><code>generate_landing_page</code></td><td>deploy</td><td><span class=tag>partial</span></td></tr>
 <tr><td><code>backorder</code>, <code>deploy_site</code></td><td>backorder, deploy</td><td><span class=tag>stubs, no action taken</span></td></tr></tbody></table></div>
 <p style="margin-top:16px">Agent credits ($49 per 1,000 calls) start when the hosted endpoint ships. <a href="/#pricing">See pricing</a>.</p></section>
-</main><footer><div class=wrap><div class=flinks><a href="/">Home</a><a href="/board.html">Board</a><a href="/for-agents.html">For Your Agents</a><a href="/methodology.html">Methodology</a><a href="/llms.txt">llms.txt</a><a href="/data/board.json">Data (JSON)</a></div><p>Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card&#x27;s provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.</p><p>DomainDelver is independent and not affiliated with ExpiredDomains.net, CatchDoms, DataForSEO or NameBio. Last updated 2026-12-15.</p></div></footer></body></html>
+</main><footer><div class=wrap><div class=flinks><a href="/">Home</a><a href="/board.html">Board</a><a href="/for-agents.html">For Your Agents</a><a href="/methodology.html">Methodology</a><a href="/llms.txt">llms.txt</a><a href="/data/board.json">Data (JSON)</a></div><p>Model output, not measured results. Payout, conversion rate and US-volume share are assumed priors unless a card says otherwise (see each card&#x27;s provenance.assumptions). Gates are keyword heuristics, not legal clearance. Availability was true at scan time and is not rechecked.</p><p>DomainDelver is independent and not affiliated with ExpiredDomains.net, CatchDoms, DataForSEO or NameBio. Last updated 2026-12-15.</p></div></footer><script>(function(){var b=document.getElementById("copy-prompt"),m=document.getElementById("copy-msg"),t=document.getElementById("agent-prompt");
+if(!b||!t)return;b.addEventListener("click",function(){var x=t.textContent;function ok(){m.textContent=" Copied."}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(ok,function(){m.textContent=" Select the text and copy it."})}
+else{var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent=" Press copy."}})})();</script></body></html>

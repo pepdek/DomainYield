@@ -136,3 +136,14 @@ def test_site_seo(tmp_path):
     for loc in re.findall(r"<loc>https://example\.test(.*?)</loc>", (tmp_path / "sitemap.xml").read_text()):
         assert (tmp_path / ("index.html" if loc == "/" else loc.lstrip("/"))).exists(), loc
     assert (tmp_path / "og.png").exists() and (tmp_path / "404.html").exists()
+
+
+def test_agent_prompt(tmp_path):
+    import os, subprocess, sys, pathlib
+    root = pathlib.Path(__file__).parent.parent
+    env = dict(os.environ, OUT_DIR=str(tmp_path), BASE_URL="https://example.test")
+    subprocess.run([sys.executable, "build_site.py"], cwd=root, check=True, capture_output=True, env=env)
+    txt = (tmp_path / "agent-prompt.txt").read_text()
+    assert "https://example.test/data/board.json" in txt and "assumed" in txt and "not live yet" in txt
+    assert "SAMPLE" in txt and "not advice to buy" in txt
+    assert "agent-prompt" in (tmp_path / "for-agents.html").read_text() and "agent-prompt.txt" in (tmp_path / "llms.txt").read_text()

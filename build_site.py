@@ -94,6 +94,33 @@ def foot():
             f"Last updated {TODAY}.</p></div></footer></body></html>")
 
 
+def agent_prompt():
+    return f"""You are helping me evaluate domain names using {BRAND} ({BASE}). Follow these steps.
+
+DATA (static JSON, no key, CORS open; updated {TODAY}):
+- Board rows: {BASE}/data/board.json
+- Full cards: {BASE}/data/cards.json
+- JSON Schema: {BASE}/data/board.schema.json
+- Formulas and assumptions: {BASE}/methodology.html
+The data is a SAMPLE of 10 names from one scan on 2026-12-15, not a live feed. Every dollar figure is modeled, not measured.
+
+STEPS
+1. Fetch board.json. Validate it against board.schema.json if you can. If a fetch fails, say so and stop; do not invent rows.
+2. Take rows where skip is false. Rank by score (0-5). Show for each: domain, score, epc_cpc, breakeven, cost5, verdict.
+3. For every row you present, state its "assumed" list (the inputs that were guessed, such as payout, cvr, close, us_share). Never drop it.
+4. Ask me for my real payout per lead (or order value and commission) and my real CPC. Recompute: EPC = payout x conversion rate; I need EPC >= 1.25 x CPC for a 25% return; break-even payout = 1.25 x CPC / conversion rate. Show the math.
+5. Recommend at most 3 names to TEST (a small paid-traffic test, about $300), not to buy outright. Say what result would make me kill the test and what would make me scale it.
+6. Before I spend money, tell me to check: the domain is still available, trademark clearance, and that the offer I plan to send traffic to is approved.
+
+RULES
+- Verdicts and scores are model output, not advice to buy. Gates are keyword heuristics, not legal clearance.
+- A high score that rests on an assumed payout is a prior artifact. Say so when the assumed list includes payout.
+- Do not claim a hosted MCP endpoint exists. It is not live yet; an MCP server runs locally over stdio only.
+- Do not present estimates as guaranteed earnings. Do not give investment advice.
+- Report outcomes honestly. If I log real results later, they replace the assumptions.
+"""
+
+
 def og_image():
     try:
         from PIL import Image, ImageDraw, ImageFont
@@ -266,6 +293,11 @@ var a=document.getElementById(p[0]);if(a&&c[p[1]]){a.href=c[p[1]];a.className=a.
 <li>Do not present <code>verdict</code> as advice to buy. Gates are keyword heuristics, not legal clearance.</li>
 <li>Check availability and trademarks yourself before spending money.</li></ul></section>
 
+<section aria-labelledby=prompt><h2 id=prompt>Starter prompt for your agent</h2>
+<p>Paste this into any agent that can fetch URLs. It works today with the static files above. Also available as <a href="/agent-prompt.txt">plain text</a>.</p>
+<button class=btn type=button id=copy-prompt>Copy prompt</button><span class=meta id=copy-msg role=status></span>
+<pre id=agent-prompt>{e(agent_prompt())}</pre></section>
+
 <section aria-labelledby=mcp><h2 id=mcp>MCP tools</h2>
 <p>The server runs locally over stdio today. A hosted remote endpoint is <b>not live yet</b>; this page will say so when it is.</p>
 <div class=tablewrap role=region aria-label="MCP tools" tabindex=0><table><thead><tr><th scope=col>Tool</th><th scope=col>Stage</th><th scope=col>Status</th></tr></thead><tbody>
@@ -276,7 +308,12 @@ var a=document.getElementById(p[0]);if(a&&c[p[1]]){a.href=c[p[1]];a.className=a.
 <tr><td><code>backorder</code>, <code>deploy_site</code></td><td>backorder, deploy</td><td><span class=tag>stubs, no action taken</span></td></tr></tbody></table></div>
 <p style="margin-top:16px">Agent credits ($49 per 1,000 calls) start when the hosted endpoint ships. <a href="/#pricing">See pricing</a>.</p></section>
 {foot()}"""
+    agents = agents.replace("</body></html>", """<script>(function(){var b=document.getElementById("copy-prompt"),m=document.getElementById("copy-msg"),t=document.getElementById("agent-prompt");
+if(!b||!t)return;b.addEventListener("click",function(){var x=t.textContent;function ok(){m.textContent=" Copied."}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(ok,function(){m.textContent=" Select the text and copy it."})}
+else{var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent=" Press copy."}})})();</script></body></html>""")
     (OUT / "for-agents.html").write_text(agents)
+    (OUT / "agent-prompt.txt").write_text(agent_prompt())
 
     W, P, D = ydata.WEIGHTS, ydata.PRIORS, ydata.DEFAULTS
     wrows = "".join(f"<tr><td>{k}</td><td class=num>{int(v * 100)}%</td></tr>" for k, v in W.items())
@@ -328,6 +365,7 @@ var a=document.getElementById(p[0]);if(a&&c[p[1]]){a.href=c[p[1]];a.className=a.
 
 ## Pages
 - [For Your Agents]({BASE}/for-agents.html): resources, field meanings, MCP tool status.
+- [Agent starter prompt]({BASE}/agent-prompt.txt): copy-paste instructions for using the data correctly.
 - [Methodology]({BASE}/methodology.html): gates, rubric weights, assumed priors and break-even formulas.
 - [Board]({BASE}/board.html): sortable human view of the same rows.
 - [Home and pricing]({BASE}/): what the product does and what it costs.
@@ -351,7 +389,7 @@ var a=document.getElementById(p[0]);if(a&&c[p[1]]){a.href=c[p[1]];a.className=a.
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n"
         "/data/*\n  Access-Control-Allow-Origin: *\n  Content-Type: application/json; charset=utf-8\n  Cache-Control: public, max-age=3600\n\n"
-        "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: public, max-age=3600\n\n"
+        "/agent-prompt.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: public, max-age=3600\n\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: public, max-age=3600\n\n"
         "/og.png\n  Cache-Control: public, max-age=86400\n")
     print(f"built {len(rows)} rows ({len(live)} not skipped) -> {OUT}")
 

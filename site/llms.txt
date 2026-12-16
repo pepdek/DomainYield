@@ -9,6 +9,7 @@
 
 ## Pages
 - [For Your Agents](https://domaindelver.com/for-agents.html): resources, field meanings, MCP tool status.
+- [Agent starter prompt](https://domaindelver.com/agent-prompt.txt): copy-paste instructions for using the data correctly.
 - [Methodology](https://domaindelver.com/methodology.html): gates, rubric weights, assumed priors and break-even formulas.
 - [Board](https://domaindelver.com/board.html): sortable human view of the same rows.
 - [Home and pricing](https://domaindelver.com/): what the product does and what it costs.
