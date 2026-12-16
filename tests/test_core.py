@@ -1,0 +1,86 @@
+import asyncio, tempfile, os
+import pytest
+from domain_yield.scoring import Candidate, score, tokens
+from domain_yield.yieldmodel import estimate
+from domain_yield.ledger import Ledger
+from domain_yield.importer import parse_table, parse_number
+from domain_yield.cards import yield_card
+
+def test_breakeven_arithmetic():
+    c = Candidate("WrappingAuto.com", cpc=1.5, volume_global=201000, type="lead", payout=45, cvr=0.10, close_rate=0.2)
+    r = score(c)["economics"]
+    assert r["breakeven_payout_per_conversion"] == pytest.approx(1.25 * 1.5 / 0.10, abs=0.01)  # 18.75
+    assert r["epc"] == pytest.approx(4.5)
+    assert r["clicks_to_5_clients"] == round(5 / (0.10 * 0.2))  # 250
+
+def test_gates_fail():
+    for name in ["CarTitleLoans.com", "TeslaDealer.com", "WeightLossPills.com", "ParisHotels.com"]:
+        c = Candidate(name, cpc=1.0, volume_global=10000)
+        assert not score(c)["gates_passed"], name
+    assert score(Candidate("FlatTireRepairs.com", cpc=1.0, volume_global=10000))["gates_passed"]
+
+def test_budget_gate():
+    assert "test_budget" in score(Candidate("RefinancingCar.com", cpc=13.04, volume_global=5000))["failed_gates"]
+    assert "test_budget" not in score(Candidate("A.com", cpc=2.9, volume_global=5000))["failed_gates"]
+
+def test_short_brand_token_no_false_positive():
+    # 'ford' must match whole token only
+    assert score(Candidate("AffordableWraps.com", cpc=1, volume_global=1000))["gates_passed"]
+    assert not score(Candidate("FordParts.com", cpc=1, volume_global=1000))["gates_passed"]
+
+def test_estimate_ordering_and_cap():
+    c = Candidate("X.com", cpc=1.0, volume_global=1000, type="lead")
+    e = estimate(c)["scenarios"]["lead_rent"]
+    assert e["low"] <= e["mid"] <= e["high"]
+    assert e["capped_by_volume"] is True  # 1000*0.4*0.06 = 24 clicks << 1000 budget
+
+def test_ledger_and_calibration():
+    with tempfile.TemporaryDirectory() as d:
+        L = Ledger(os.path.join(d, "t.db"))
+        for i in range(4):
+            L.log_outcome(f"d{i}.com", spend=50, clicks=100, conversions=1, revenue=45, category="tire")
+        s = L.summary("tire")
+        assert s["totals"]["spend"] == 200 and s["totals"]["revenue"] == 180
+        st = L.category_stats("tire")
+        assert st["n_domains"] == 4 and st["clicks"] == 400
+        c = Candidate("Z.com", cpc=1.0, volume_global=50000, type="lead", category="tire")
+        base = score(c)
+        cal = score(c, calib=st)
+        assert cal["calibrated"] and not base["calibrated"]
+        assert cal["economics"]["assumed_cvr"] < base["economics"]["assumed_cvr"]  # observed 0.25% pulls cvr down
+        with pytest.raises(ValueError):
+            L.log_outcome("bad.com", clicks=5, conversions=9)
+
+def test_importer():
+    assert parse_number("12.1K") == 12100 and parse_number("-") is None
+    txt = "Domain\tABY\tBL\tSG\tCPC\tCOMP\tStatus\nFlatTireRepairs.com\t2011\t5\t12.1K\t3.28\t65\tavailable\nnot a row\n"
+    r = parse_table(txt)
+    assert len(r) == 1 and r[0].volume_global == 12100 and r[0].cpc == 3.28
+
+def test_card_shape():
+    card = yield_card(Candidate("FlatTireRepairs.com", cpc=3.28, volume_global=12100, comp=65, type="lead"))
+    for k in ("verdict", "gates", "economics", "yield", "provenance"):
+        assert k in card
+    assert card["provenance"]["assumptions"]
+
+def test_server_tools():
+    from domain_yield import server
+    tools = asyncio.run(server.server.list_tools())
+    names = {t.name for t in tools}
+    assert {"import_drop_list", "yield_card_for", "score_batch", "log_outcome", "backorder", "deploy_site"} <= names
+
+def test_board_ranks_and_hides_skips(tmp_path):
+    from domain_yield.board import main
+    import re, json
+    out = tmp_path / "b.html"
+    assert main(["sample_drops.tsv", "-o", str(out)]) == 0
+    page = out.read_text()
+    rows = json.loads(re.search(r"const rows = (.*?);\nconst cols", page, re.S).group(1))
+    assert len(rows) == 8
+    skipped = {r["domain"] for r in rows if r["skip"]}
+    assert {"CarTitlesLoans.com", "TeslaDealerSeattle.com"} <= skipped
+    first_skip = next(i for i, r in enumerate(rows) if r["skip"])
+    assert all(r["skip"] for r in rows[first_skip:])           # skips sorted last
+    top = [r["score"] for r in rows[:first_skip]]
+    assert top == sorted(top, reverse=True)
+    assert "</script><script" not in page

@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Yield Board</title>
+<style>
+body{font:15px system-ui;margin:0;color:#111;background:#fafafa}
+header{padding:16px 20px;background:#111;color:#fff}
+header h1{margin:0;font-size:20px} header p{margin:4px 0 0;color:#bbb;font-size:13px}
+.bar{padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border-bottom:1px solid #ddd}
+input{padding:6px 8px;border:1px solid #bbb;border-radius:6px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{padding:7px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top;font-size:14px}
+th{cursor:pointer;background:#f3f3f3;position:sticky;top:0}
+tr.skip{opacity:.5}
+.score{font-weight:700} .good{color:#0a7d4f} .meh{color:#8a6d00} .bad{color:#b3261e}
+.why{color:#444;font-size:13px;max-width:420px}
+.note{padding:10px 20px;background:#fff7e0;border-left:4px solid #c68a00;font-size:13px}
+</style>
+<header><h1>Yield Board</h1><p>8 domains, ranked by score. Browse the top; open "why" to see the reasoning.</p></header>
+<div class=note><b>Model output, not measured results.</b> Payout and conversion are assumed priors unless you supplied real ones
+(see the Assumed column). Gates are keyword heuristics, not legal clearance. Log outcomes to calibrate.</div>
+<div class=bar><input id=q placeholder="filter domains" oninput=render()>
+<label><input type=checkbox id=hide checked onchange=render()> hide skipped</label>
+<label>min score <input id=min type=number step=0.25 value=0 style="width:70px" oninput=render()></label></div>
+<table><thead><tr id=h></tr></thead><tbody id=b></tbody></table>
+<script>
+const rows = [{"domain": "TravelingTrailer.com", "type": "lead", "score": 3.85, "verdict": "test: strong candidate", "skip": false, "epc_cpc": 5.37, "breakeven": 10.47, "cost5": 279, "cpc": 0.67, "low": 709.4, "mid": 4363.13, "high": 10842.5, "why": "EPC/CPC 5.37x on assumed inputs; break-even $10/conversion; ~$279 to reach 5 clients", "assumed": "type (inferred from name), cvr, payout, close, us_share", "rank": 1}, {"domain": "WrappingAuto.com", "type": "lead", "score": 3.4, "verdict": "test: only with a pre-sold buyer", "skip": false, "epc_cpc": 2.4, "breakeven": 23.44, "cost5": 625, "cpc": 1.5, "low": -242.0, "mid": 1390.0, "high": 4284.12, "why": "EPC/CPC 2.4x on assumed inputs; break-even $23/conversion; ~$625 to reach 5 clients", "assumed": "type (inferred from name), cvr, payout, close, us_share", "rank": 2}, {"domain": "FoamPolyurethane.com", "type": "b2b", "score": 3.4, "verdict": "test: only with a pre-sold buyer", "skip": false, "epc_cpc": 2.89, "breakeven": 23.75, "cost5": 475, "cpc": 0.95, "low": -83.68, "mid": 1884.74, "high": 5375.45, "why": "EPC/CPC 2.89x on assumed inputs; break-even $24/conversion; ~$475 to reach 5 clients", "assumed": "type (inferred from name), cvr, payout, close, us_share", "rank": 3}, {"domain": "LeaseAutomobiles.com", "type": "lead", "score": 2.75, "verdict": "watch: weak at current inputs", "skip": false, "epc_cpc": 1.35, "breakeven": 41.56, "cost5": 1108, "cpc": 2.66, "low": -576.92, "mid": 343.38, "high": 1975.4, "why": "EPC/CPC 1.35x on assumed inputs; break-even $42/conversion; ~$1,108 to reach 5 clients", "assumed": "type (inferred from name), cvr, payout, close, us_share", "rank": 4}, {"domain": "FlatTireRepairs.com", "type": "lead", "score": 2.05, "verdict": "watch: weak at current inputs", "skip": false, "epc_cpc": 1.1, "breakeven": 51.25, "cost5": 1367, "cpc": 3.28, "low": -658.78, "mid": 82.93, "high": 1140.56, "why": "EPC/CPC 1.1x on assumed inputs; break-even $51/conversion; ~$1,367 to reach 5 clients; flags: test_budget", "assumed": "type (inferred from name), cvr, payout, close, us_share", "rank": 5}, {"domain": "TeslaDealerSeattle.com", "type": "lead", "score": 2.85, "verdict": "skip: failed trademark", "skip": true, "epc_cpc": 1.8, "breakeven": 31.25, "cost5": 833, "cpc": 2.0, "low": -147.38, "mid": 197.36, "high": 644.48, "why": "trademark: Possible brand term(s): tesla. Run a USPTO search before any spend.", "assumed": "type (inferred from name), cvr, payout, close, us_share", "rank": 6}, {"domain": "DogPoopScoop.com", "type": "lead", "score": 1.75, "verdict": "skip: failed test_budget", "skip": true, "epc_cpc": 0.97, "breakeven": 58.28, "cost5": 1554, "cpc": 3.73, "low": -701.15, "mid": -44.85, "high": 1119.0, "why": "test_budget: CPC $3.73 vs max $3.00 ($300 budget / 100 clicks)", "assumed": "type (inferred from name), cvr, payout, close, us_share", "rank": 7}, {"domain": "CarTitlesLoans.com", "type": "lead", "score": 1.65, "verdict": "skip: failed test_budget, restricted_category", "skip": true, "epc_cpc": 0.4, "breakeven": 142.19, "cost5": 3792, "cpc": 9.1, "low": -883.41, "mid": -614.4, "high": -137.34, "why": "test_budget: CPC $9.10 vs max $3.00 ($300 budget / 100 clicks); restricted_category: loans (loans): Google Personal Loans / High-APR policies and Meta payday ban apply (title and payday loans).", "assumed": "type (inferred from name), cvr, payout, close, us_share", "rank": 8}];
+const cols=[["rank","#"],["domain","Domain"],["type","Type"],["score","Score"],["verdict","Verdict"],["epc_cpc","EPC/CPC"],
+["breakeven","Break-even $/conv"],["cost5","Est. cost to 5 clients"],["mid","Mid $/mo net"],["why","Why"],["assumed","Assumed"]];
+let sk="rank",dir=1;
+const h=document.getElementById("h");
+cols.forEach(([k,l])=>{const t=document.createElement("th");t.textContent=l;t.onclick=()=>{dir=(sk===k)?-dir:1;sk=k;render()};h.appendChild(t)});
+function cls(s){return s>=3.5?"good":s>=3?"meh":"bad"}
+function render(){
+ const q=document.getElementById("q").value.toLowerCase(),hide=document.getElementById("hide").checked,mn=+document.getElementById("min").value||0;
+ const r=rows.filter(x=>(!hide||!x.skip)&&x.score>=mn&&x.domain.toLowerCase().includes(q))
+  .sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*dir);
+ const b=document.getElementById("b");b.textContent="";
+ r.forEach(x=>{const tr=document.createElement("tr");if(x.skip)tr.className="skip";
+  cols.forEach(([k])=>{const td=document.createElement("td");let v=x[k];
+   if(k==="score"){td.className="score "+cls(v)}
+   if(k==="why"||k==="assumed")td.className="why";
+   if(k==="breakeven")v="$"+v.toFixed(0);if(k==="cost5")v="$"+Number(v).toLocaleString();if(k==="mid")v=(v<0?"-$":"$")+Math.abs(v).toFixed(0);
+   td.textContent=v;tr.appendChild(td)});b.appendChild(tr)});
+}
+render();
+</script>
