@@ -3,14 +3,14 @@
 > Domain yield intelligence: a score, break-even payout and modeled monthly yield for each domain, plus a ledger of real outcomes. Current public data is a sample of 10 names from one scan on 2026-12-15. All dollar figures are modeled from assumed inputs, not measured results.
 
 ## Data
-- [Board rows (JSON)](https://domain-yield-board.netlify.app/data/board.json): ranked rows with score, EPC/CPC, break-even, cost to 5 clients, assumptions.
-- [Full Yield Cards (JSON)](https://domain-yield-board.netlify.app/data/cards.json): gates with reasons, subscores, scenarios (low/mid/high), provenance.
-- [JSON Schema](https://domain-yield-board.netlify.app/data/board.schema.json): schema for board rows.
+- [Board rows (JSON)](https://domaindelver.com/data/board.json): ranked rows with score, EPC/CPC, break-even, cost to 5 clients, assumptions.
+- [Full Yield Cards (JSON)](https://domaindelver.com/data/cards.json): gates with reasons, subscores, scenarios (low/mid/high), provenance.
+- [JSON Schema](https://domaindelver.com/data/board.schema.json): schema for board rows.
 
 ## Pages
-- [For Your Agents](https://domain-yield-board.netlify.app/for-agents.html): resources, field meanings, MCP tool status.
-- [Board](https://domain-yield-board.netlify.app/board.html): sortable human view of the same rows.
-- [Home and pricing](https://domain-yield-board.netlify.app/): what the product does and what it costs.
+- [For Your Agents](https://domaindelver.com/for-agents.html): resources, field meanings, MCP tool status.
+- [Board](https://domaindelver.com/board.html): sortable human view of the same rows.
+- [Home and pricing](https://domaindelver.com/): what the product does and what it costs.
 
 ## Usage notes
 - Always report the assumptions listed in each row (`assumed`) alongside any estimate.

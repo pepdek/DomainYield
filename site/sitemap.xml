@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://domain-yield-board.netlify.app/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://domain-yield-board.netlify.app/board.html</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://domain-yield-board.netlify.app/for-agents.html</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://domain-yield-board.netlify.app/llms.txt</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://domain-yield-board.netlify.app/data/board.json</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://domain-yield-board.netlify.app/data/cards.json</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://domain-yield-board.netlify.app/data/board.schema.json</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://domaindelver.com/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://domaindelver.com/board.html</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://domaindelver.com/for-agents.html</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://domaindelver.com/llms.txt</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://domaindelver.com/data/board.json</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://domaindelver.com/data/cards.json</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://domaindelver.com/data/board.schema.json</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>
