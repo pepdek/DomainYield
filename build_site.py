@@ -249,11 +249,15 @@ def build():
 
 <section aria-labelledby=faq-h><h2 id=faq-h>Questions</h2>{faq_html}</section>
 {foot().replace('</main>', '</main>', 1)}""".replace("</body></html>", """<script src="/config.js"></script><script>
-(function(){var c=window.DELVER_CHECKOUT||{};[["buy-board","board","Start for $1"],["buy-board-year","boardYear","Annual, $99"],["buy-agents","agents","Get credits"]].forEach(function(p){
+(function(){var c=window.DELVER_OPEN?(window.DELVER_CHECKOUT||{}):{};[["buy-board","board","Start for $1"],["buy-board-year","boardYear","Annual, $99"],["buy-agents","agents","Get credits"]].forEach(function(p){
 var a=document.getElementById(p[0]);if(a&&c[p[1]]){a.href=c[p[1]];a.className=a.className.replace(" off","");a.textContent=p[2]}})})();
 </script></body></html>""")
     (OUT / "index.html").write_text(index)
-    (OUT / "config.js").write_text("// Paste Lemon Squeezy checkout URLs here. Empty = buttons stay disabled.\nwindow.DELVER_CHECKOUT = { board: \"\", boardYear: \"\", agents: \"\" };\n")
+    (OUT / "config.js").write_text(
+        "// Stripe Payment Links (Tacoma Labs). Buttons stay off until OPEN is true, i.e. until the daily list and endpoint exist.\n"
+        "window.DELVER_OPEN = false;\n"
+        "window.DELVER_CHECKOUT = { board: \"https://buy.stripe.com/dRm6oH1ln9goeKE9FK9Zm0j\", "
+        "boardYear: \"https://buy.stripe.com/aFa8wPd452S0auo5pu9Zm0k\", agents: \"https://buy.stripe.com/bJecN59RTcsA9qk2di9Zm0l\" };\n")
 
     board_ld = [org(), crumbs("Board", "/board.html")]
     board = head(f"Yield Board: {len(rows)} domains ranked | {BRAND}", f"Sortable board of {len(rows)} domains with score, EPC/CPC, break-even payout and modeled monthly yield. Sample data, updated {TODAY}.",
